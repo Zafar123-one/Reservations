@@ -1,0 +1,74 @@
+﻿@model IList<Reservations.Models.FNGL_HeadAccounts_FirstLevel>
+
+@{
+    ViewBag.Title = "HeadAccounts(s)";
+    Layout = "../../../../Views/_Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/assets/css/DataTable.css" rel="stylesheet" />
+@*<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/v/dt/dt-1.10.20/datatables.min.css" />*@
+
+<div class="modal-dialog">
+    <!-- Modal content-->
+    <div class="modal-content">
+        <div class="modal-header">
+            <h4 class="modal-title"> Head Account Level First </h4>
+            <button type="button" class="close" data-dismiss="modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="main-card mb-3 card">
+                <div class="card-body">
+                    <div class="box-content alerts">
+                        <div class="alert alert-danger" id="diverrorMessage" style="display: none;">
+                            <button type="button" class="close" onclick="closeDiv();" data-dismiss="alert">×</button>
+                            <label id="lblerrorMessage"></label>
+                        </div>
+                        <div class="alert alert-success" id="divMessage" style="display: none;">
+                            <button type="button" class="close" onclick="closeDiv();" data-dismiss="alert">×</button>
+                            <label id="lblMessage"></label>
+                        </div>
+                    </div>
+                    <table id="tbRole" class="table table-hover table-striped table-bordered dataTable dtr-inline" role="grid">
+                        <thead>
+                            <tr>
+                                <th style="width:5%" class="text-sm-right">Action</th>
+                                <th style="width:10%">Code</th>
+                                <th style="width:30%">Name</th>
+                                <th style="width:5%">Count</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.ToList())
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="table-data-feature">
+                                            <button class="p-0 mr-3 btn btn-link" data-toggle="tooltip" data-placement="top" title="Select" onclick="fancyitAddHeadActCode('@item.AccountCode')">
+                                                <span class="rounded-circle">
+                                                    <span class="icon-wrapper-bg bg-primary"></span>
+                                                    <i class="icon text-primary ion-plus"></i>
+                                                </span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                    <td>@item.AccountCode</td>
+                                    <td>@item.AccountName</td>
+                                    <td>@item.childnodecount</td>
+                                </tr>
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        </div>
+    </div>
+</div>
+
+
+
+
+

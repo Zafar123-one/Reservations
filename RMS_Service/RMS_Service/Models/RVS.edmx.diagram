@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="fa1fc832d08d4be2a27b4752a1b4e131" Name="Diagram1" ZoomLevel="74">
+        <EntityTypeShape EntityType="RVSModel.SMAM_Menu_ST" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="RVSModel.SMIM_UserAccess_ST" Width="1.5" PointX="15" PointY="36" IsExpanded="true" />
+        <EntityTypeShape EntityType="RVSModel.SMIM_UserMst_ST" Width="1.5" PointX="12.75" PointY="34.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="RVSModel.SMIM_UserType_ST" Width="1.5" PointX="10.5" PointY="30" IsExpanded="true" />
+        <EntityTypeShape EntityType="RVSModel.SMIM_UserTypeAccess_ST" Width="1.5" PointX="12.75" PointY="28" IsExpanded="true" />
+        <EntityTypeShape EntityType="RVSModel.SMSA_Bank_ST" Width="1.5" PointX="0.75" PointY="26" IsExpanded="true" />
+        <EntityTypeShape EntityType="RVSModel.SMSA_City_ST" Width="1.5" PointX="12.75" PointY="44.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="RVSModel.SMSA_CompanyMst_ST" Width="1.5" PointX="10.5" PointY="33.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="RVSModel.SMSA_Country_ST" Width="1.5" PointX="10.5" PointY="44.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="RVSModel.SMSA_HotelBanks_ST" Width="1.5" PointX="3" PointY="25.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="RVSModel.SMSA_HotelCategory_ST" Width="1.5" PointX="12.75" PointY="31.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="RVSModel.SMSA_HotelMeal_ST" Width="1.5" PointX="22.5" PointY="41.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="RVSModel.SMSA_HotelMst_ST" Width="1.5" PointX="15" PointY="39.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="RVSModel.SMSA_HotelRooms_ST" Width="1.5" PointX="17.25" PointY="41.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="RVSModel.SMSA_HotelViews_ST" Width="1.5" PointX="12.75" PointY="40.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="RVSModel.SMSA_MealType_ST" Width="1.5" PointX="20.25" PointY="39.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="RVSModel.SMSA_Organization_ST" Width="1.5" PointX="8.25" PointY="45.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="RVSModel.SMSA_Roles_ST" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="RVSModel.SMSA_RoomType_ST" Width="1.5" PointX="20.25" PointY="33.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="RVSModel.SMSA_Seasons_ST" Width="1.5" PointX="2.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="RVSModel.SRCC_SalesAccount_ST" Width="1.5" PointX="6" PointY="24.125" IsExpanded="true" />
+        <AssociationConnector Association="RVSModel.FK_SMIM_UserAcc_UserMst_UserId" ManuallyRouted="false" />
+        <AssociationConnector Association="RVSModel.FK_SMIM_UserAcc_UserType_UserTypeId" ManuallyRouted="false" />
+        <AssociationConnector Association="RVSModel.FK_SMIM_UserMst_ST_SMIM_UserType_ST" ManuallyRouted="false" />
+        <AssociationConnector Association="RVSModel.FK_SMIM_UserMst_ST_SMSA_CompanyMst_ST" ManuallyRouted="false" />
+        <AssociationConnector Association="RVSModel.FK_SMIM_UserMst_ST_SMSA_Organization_ST" ManuallyRouted="false" />
+        <AssociationConnector Association="RVSModel.FK_SMIM_UserMst_ST_SRCC_SalesAccount_ST" ManuallyRouted="false" />
+        <AssociationConnector Association="RVSModel.FK_SMIM_UserTypeAccess_UserType" ManuallyRouted="false" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_HotelBanks_ST_SMSA_Bank_ST" ManuallyRouted="false" />
+        <AssociationConnector Association="RVSModel.FK_SRCC_SalesAccount_ST_SMSA_Bank_ST" ManuallyRouted="false" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_HotelMst_ST_SMSA_City_ST" ManuallyRouted="false" />
+        <AssociationConnector Association="RVSModel.Relationship13" ManuallyRouted="false" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_CompanyMst_SMSA_Organization" ManuallyRouted="false" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_CompanyMst_SRCC_SalesAccount" ManuallyRouted="false" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_HotelCategory_ST_SMSA_CompanyMst_ST" ManuallyRouted="false" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_HotelViews_ST_SMSA_CompanyMst_ST" ManuallyRouted="false" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_HotelMst_ST_SMSA_Country_ST" ManuallyRouted="false" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_HotelBanks_ST_SMSA_HotelMst_ST" ManuallyRouted="false" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_HotelMst_ST_SMSA_HotelCategory_ST" ManuallyRouted="false" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_HotelMeal_ST_SMSA_HotelMst_ST" ManuallyRouted="false" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_HotelMeal_ST_SMSA_MealType_ST" ManuallyRouted="false" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_HotelRooms_ST_SMSA_HotelMst_ST" ManuallyRouted="false" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_HotelRooms_ST_SMSA_RoomType_ST" ManuallyRouted="false" />
+        <AssociationConnector Association="RVSModel.FK_HRMS_Organization_ST_SRCC_SalesAccount_ST" ManuallyRouted="false" />
+        <AssociationConnector Association="RVSModel.FK_SRCC_SalesAccount_SRCC_SalesAccount" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="RVSModel.SMSA_HotelAllotmentDtl_TR" Width="1.5" PointX="25.5" PointY="35.875" />
+        <EntityTypeShape EntityType="RVSModel.SMSA_HotelAllotmentMst_TR" Width="1.5" PointX="17.25" PointY="33.375" />
+        <EntityTypeShape EntityType="RVSModel.SMSA_Nationality_ST" Width="1.5" PointX="6" PointY="21.5" />
+        <EntityTypeShape EntityType="RVSModel.SMSA_ReservationDtl_TR" Width="1.5" PointX="22.5" PointY="32" />
+        <EntityTypeShape EntityType="RVSModel.SMSA_ReservationMst_TR" Width="1.5" PointX="8.25" PointY="24.375" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_ReservationDtl_TR_SMSA_City_ST" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_HotelAllotmentDtl_TR_SMSA_HotelAllotmentMst_TR" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_HotelAllotmentDtl_TR_SMSA_HotelViews_ST" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_HotelAllotmentDtl_TR_SMSA_MealType_ST" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_HotelAllotmentDtl_TR_SMSA_RoomType_ST" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_HotelAllotmentMst_TR_SMSA_HotelMst_ST" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_HotelAllotmentMst_TR_SRCC_SalesAccount_ST" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_ReservationDtl_TR_SMSA_HotelMst_ST" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_ReservationDtl_TR_SMSA_HotelViews_ST" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_ReservationMst_TR_SMSA_Nationality_ST" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_ReservationDtl_TR_SMSA_ReservationMst_TR" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_ReservationDtl_TR_SMSA_RoomType_ST" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_ReservationMst_TR_SRCC_SalesAccount_ST" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_ReservationDtl_TR_SMSA_HotelAllotmentMst_TR" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_ReservationDtl_TR_SMSA_MealType_ST" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_HotelMst_ST_SMSA_CompanyMst" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_MealType_ST_SMSA_CompanyMst" />
+        <AssociationConnector Association="RVSModel.FK_SRCC_SalesAccount_SMSA_CompanyMst" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_HotelMst_ST_SMSA_Organization" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_MealType_ST_SMSA_HotelMst" />
+        <AssociationConnector Association="RVSModel.FK_SMSA_MealType_ST_SMSA_Organization" />
+        <AssociationConnector Association="RVSModel.FK_SRCC_SalesAccount_SMSA_Organization" />
+        <EntityTypeShape EntityType="RVSModel.SMSA_Booking_HI" Width="1.5" PointX="5.375" PointY="0.75" />
+        <EntityTypeShape EntityType="RVSModel.V_RESERVATIONS_TR" Width="1.5" PointX="5.375" PointY="3.75" />
+        <EntityTypeShape EntityType="RVSModel.V_RESERVATIONS_BOOKING_HIS" Width="1.5" PointX="0.75" PointY="6.75" />
+        <EntityTypeShape EntityType="RVSModel.SMSA_VehicleType_ST" Width="1.5" PointX="7.375" PointY="4.75" />
+        <EntityTypeShape EntityType="RVSModel.SMSA_VisitorType_ST" Width="1.5" PointX="9.375" PointY="4.75" />
+        <EntityTypeShape EntityType="RVSModel.SMSA_Visitor_ST" Width="1.5" PointX="7.375" PointY="7.75" />
+        <EntityTypeShape EntityType="RVSModel.FNGL_ControlAccounts_ST" Width="1.5" PointX="11.625" PointY="12.625" />
+        <EntityTypeShape EntityType="RVSModel.FNGL_HeadAccounts_ST" Width="1.5" PointX="9.375" PointY="8.375" />
+        <EntityTypeShape EntityType="RVSModel.FNGL_MainAccounts_ST" Width="1.5" PointX="13.875" PointY="12.75" />
+        <AssociationConnector Association="RVSModel.FK_FNGL_ControlAccounts_ST_FNGL_HeadAccounts_ST" />
+        <AssociationConnector Association="RVSModel.FK_FNGL_MainAccounts_ST_FNGL_ControlAccounts_ST" />
+        <EntityTypeShape EntityType="RVSModel.FNGL_Accounts_ST" Width="1.5" PointX="11.375" PointY="0.75" />
+        <EntityTypeShape EntityType="RVSModel.FNGL_SubAccounts_ST" Width="1.5" PointX="7.375" PointY="0.75" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,106 @@
+﻿@model  Reservations.Models.SMSA_HotelMst_ST
+
+<table id="tbBank" class="table table-hover table-striped table-bordered dataTable dtr-inline" role="grid">
+    <thead style="background-color: #1289ce;color: white;" class="white">
+        <tr>
+            <th style="width:25%">Meal Type</th>
+            <th style="width:20%">Rate</th>
+            <th style="width:15%">From Date</th>
+            <th style="width:15%">To Date</th>
+            <th style="width:15%">Active</th>
+            <th style="width:10%; text-align: center;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.HotelMeal != null)
+        {
+            for (int i = 0; i < Model.HotelMeal.Count(); i++)
+            {
+                <tr>
+                    @Html.HiddenFor(model => Model.HotelMeal[i].HMealId)
+                    @Html.HiddenFor(model => Model.HotelMeal[i].HotelId)
+                    @Html.HiddenFor(model => model.HotelMeal[i].Active, new { id = "hdnMealActive" + i.ToString() })
+                    <td>
+                        @Html.DropDownListFor(model => Model.HotelMeal[i].MealTypeId, new SelectList(ViewBag.MealTypeId, "MealTypeId", "Description", Model.HotelMeal[i].MealTypeId), "-----Select-----", new { @class = "form-control", style = "width: 98%" })
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(model => model.HotelMeal[i].Rate, new { @class = "form-control", style = "width:79%", maxlength = "15%", type = "text", placeholder = "Rate" })
+                    </td>                                        
+                    <td>
+                        @Html.TextBoxFor(model => model.HotelMeal[i].EffFrom, new { id = "date", @class = "form-control", data_toggle = "datepicker", style = "width:79%", maxlength = "30%",  placeholder = "MM/DD/YYY" })
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(model => model.HotelMeal[i].EffTo, new { id = "toDate", @class = "form-control", data_toggle = "datepicker", style = "width:79%", maxlength = "30%",  placeholder = "MM/DD/YYY" })
+                    </td>
+                    <td>
+                        @if (Model.HotelMeal[i].Active != null)
+                        {
+                            if (Model.HotelMeal[i].Active == false)
+                            {
+                                @Html.CheckBox("Active", new { onchange = "chkValue3(this," + i.ToString() + ")" })
+                            }
+                            else
+                            {
+                                @Html.CheckBox("Active", new { @checked = "checked", onchange = "chkValue3(this," + i.ToString() + ")" })
+                            }
+                        }
+                        else
+                        {
+                            @Html.CheckBox("Active", new { onchange = "chkValue3(this," + i.ToString() + ")" })
+                        }
+                    </td>
+                    <td class="center" style="text-align: center;">
+
+                        <button class="p-0 mr-3 btn btn-link" data-toggle="tooltip" type="button" data-placement="top" title="Add" onclick="AddRowMeal()">
+                            <i class="icon text-primary ion-android-add-circle"></i>
+                        </button>
+
+                        <button class="p-0 mr-3 btn btn-link" data-toggle="tooltip" data-target="#myModal" data-placement="top" title="Delete" onclick="DeleteRow(@Model.HotelMeal[i].HMealId,@Model.HotelId)">
+                            <i class="icon text-primary ion-android-delete"></i>
+                        </button>
+
+                        @*<a href="#" onclick="AddRow()"><i class="glyphicon glyphicon-edit icon-white"></i>Add&nbsp;</a>
+                        <a href="#" onclick="DeleteRow(@Model.HotelMeal[i].HMealId,@Model.HotelId)"><i class="glyphicon glyphicon-edit icon-white"></i>Delete&nbsp;</a>*@
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+<script>
+    function DeleteRow(codeval, id) {
+        var Con = confirm("Are you sure you want to delete this record?");
+        if (Con == true) {
+            $.ajax({
+                url: "@Url.Action("DeleteHotelMeal", "HotelMeal")", //+ codeval ,
+                type: 'Post',
+                data: { Code: codeval, id: id },
+                success: function (data) {
+                    alert(data.response);
+                    //console.log('yes');
+                    //location.href = '/MRAT/AssetGroupMst/AssetGroupMst?Code=' + asset;
+                    var url = '@Url.Action("HotelMst", "HotelMst")&Code=' + id;
+                    location.href = url;
+                },
+                error: function (data) {
+                    console.log(data);
+                }
+            });
+
+        }
+    }
+
+    function chkValue3(checkboxInput, index) {
+        console.log(checkboxInput.checked);
+        if (checkboxInput.checked) {
+            $('#hdnMealActive' + index).val(true);
+        } else {
+            $('#hdnMealActive' + index).val(false);
+        }
+    }
+
+</script>
+
+
+

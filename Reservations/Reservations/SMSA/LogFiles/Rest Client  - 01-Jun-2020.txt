@@ -1,0 +1,60 @@
+============================ Start Error ========================================================
+Time : 3:39:51 PM
+
+Error : One or more errors occurred.
+
+StackTrace  :    at System.Threading.Tasks.Task.ThrowIfExceptional(Boolean includeTaskCanceledExceptions)
+   at System.Threading.Tasks.Task`1.GetResultCore(Boolean waitCompletionNotification)
+   at System.Threading.Tasks.Task`1.get_Result()
+   at Reservations.Models.UsersClient.InsertEntity[T](String url, T entity) in D:\Raza Working Folder\Reservation Management System\Noor\Reservations\Reservations\Models\UsersClient.cs:line 59
+
+TargetSite   : Void ThrowIfExceptional(Boolean)
+Line No.  :User Client Service : One or more errors occurred.
+============================= End Error =========================================================
+
+
+============================ Start Error ========================================================
+Time : 3:45:20 PM
+
+Error : One or more errors occurred.
+
+StackTrace  :    at System.Threading.Tasks.Task.ThrowIfExceptional(Boolean includeTaskCanceledExceptions)
+   at System.Threading.Tasks.Task`1.GetResultCore(Boolean waitCompletionNotification)
+   at System.Threading.Tasks.Task`1.get_Result()
+   at Reservations.Models.UsersClient.InsertEntity[T](String url, T entity) in D:\Raza Working Folder\Reservation Management System\Noor\Reservations\Reservations\Models\UsersClient.cs:line 59
+
+TargetSite   : Void ThrowIfExceptional(Boolean)
+Line No.  :User Client Service : One or more errors occurred.
+============================= End Error =========================================================
+
+
+============================ Start Error ========================================================
+Time : 3:45:23 PM
+
+Error : One or more errors occurred.
+
+StackTrace  :    at System.Threading.Tasks.Task.ThrowIfExceptional(Boolean includeTaskCanceledExceptions)
+   at System.Threading.Tasks.Task`1.GetResultCore(Boolean waitCompletionNotification)
+   at System.Threading.Tasks.Task`1.get_Result()
+   at Reservations.Models.UsersClient.InsertEntity[T](String url, T entity) in D:\Raza Working Folder\Reservation Management System\Noor\Reservations\Reservations\Models\UsersClient.cs:line 59
+
+TargetSite   : Void ThrowIfExceptional(Boolean)
+Line No.  :User Client Service : One or more errors occurred.
+============================= End Error =========================================================
+
+
+============================ Start Error ========================================================
+Time : 3:51:57 PM
+
+Error : One or more errors occurred.
+
+StackTrace  :    at System.Threading.Tasks.Task.ThrowIfExceptional(Boolean includeTaskCanceledExceptions)
+   at System.Threading.Tasks.Task`1.GetResultCore(Boolean waitCompletionNotification)
+   at System.Threading.Tasks.Task`1.get_Result()
+   at Reservations.Models.UsersClient.InsertEntity[T](String url, T entity) in D:\Raza Working Folder\Reservation Management System\Noor\Reservations\Reservations\Models\UsersClient.cs:line 59
+
+TargetSite   : Void ThrowIfExceptional(Boolean)
+Line No.  :User Client Service : One or more errors occurred.
+============================= End Error =========================================================
+
+

@@ -1,0 +1,118 @@
+﻿@model IList<Reservations.UserServiceClass.SMAM_Menu_ST>
+<div class="app-sidebar__inner">
+    <ul class="vertical-nav-menu">
+        <li class="app-sidebar__heading">Menu</li>
+        @foreach (var item in Model.Where(x => x.MenuType == "P").OrderBy(x => x.MenuSeq))
+        {
+            string urlParams = Reservations.decryptURL.decryptURLstring(Request.QueryString["q"].ToString());
+            string[] arrQryStr = urlParams.Split('?');
+
+            int User = Convert.ToInt16(arrQryStr[0].Split('=')[1].ToString());
+            int OrgId = arrQryStr[1].Split('=')[1].ToString() == "" ? 0 : Convert.ToInt16(arrQryStr[1].Split('=')[1].ToString());
+            int CompanyId = arrQryStr[2].Split('=')[1].ToString() == "" ? 0 : Convert.ToInt16(arrQryStr[2].Split('=')[1].ToString());
+
+            var defaultVal = item.DefaultValue;
+            var target = "";
+            if (defaultVal != "" && defaultVal != null)
+            {
+                if (defaultVal == "New Window")
+                {
+                    target = "New";
+                    defaultVal = "";
+                }
+                else
+                {
+                    target = "";
+                    defaultVal = "&Default=" + defaultVal;
+                }
+            }
+            else
+            {
+                target = "";
+                defaultVal = "";
+            }
+
+            if (Model.Where(x => x.MenuType == "C" && x.ParentMenuId == item.MenuId).Count() > 0)
+            {
+                <li>
+                    <a href="#">
+                        <i class="@item.IconPath"></i>
+                        @item.MenuDescription
+                        <i class="metismenu-state-icon pe-7s-angle-down caret-left"></i>
+                    </a>
+                    <ul>
+
+                        @foreach (var itemChild in Model.Where(x => x.MenuType == "C" && x.ParentMenuId == item.MenuId).OrderBy(x => x.MenuSeq))
+                        {
+                            defaultVal = itemChild.DefaultValue;
+                            if (defaultVal != "" && defaultVal != null)
+                            {
+                                if (defaultVal == "New Window")
+                                {
+                                    target = "New";
+                                    defaultVal = "";
+
+                                }
+                                else
+                                {
+                                    target = "";
+                                    defaultVal = "&Default=" + defaultVal;
+                                }
+                            }
+                            else
+                            {
+                                target = "";
+                                defaultVal = "";
+                            }
+
+                            int userId = User;
+                            var db = new Reservations.Models.UserServiceModel();
+                            //var tempUser = db.HRMS_UserMst_ST.Where(x => x.UserId == userId).FirstOrDefault();
+                            string[] urlChildPath = itemChild.urlPath.Split('/');
+
+                            var url = itemChild.urlPath + "?user=" + User + "&OrgID=0&CompanyId=0";
+                            if (urlChildPath.Length > 3)
+                            {
+                                url = Reservations.encryptURL.encryptURLstring(null, urlChildPath[3].ToString(), urlChildPath[2].ToString(), urlChildPath[1].ToString(), new {user = User, OrgId = OrgId, CompanyId = CompanyId}, null).ToString();
+                            }
+                            else
+                            {
+                                url = Reservations.encryptURL.encryptURLstring(null, urlChildPath[2].ToString(), urlChildPath[1].ToString(), new {user = User, OrgId = OrgId, CompanyId = CompanyId}, null).ToString();
+                            }
+                            if (defaultVal != "")
+                            {
+                                url = url + defaultVal;
+                            }
+                            if (target == "New")
+                            {
+                        <li>
+                            <a href="@Url.Content(url)" onclick="window.open(this.href, 'mywin', 'left=100,top=20,width=1100,height=600,toolbar=1,scrollbars=1,resizable=0'); return false;"><i class="@itemChild.IconPath"></i>@itemChild.MenuDescription</a>
+                        </li>
+                            }
+                            else
+                            {
+                        <li>
+                            <a href="@Url.Content(url)"><i class="@itemChild.IconPath"></i>@itemChild.MenuDescription</a>
+                        </li>
+                            }
+                        }
+                    </ul>
+                </li>
+
+    }
+    else { 
+    <li>
+        <a href="#">
+            <i class="@item.IconPath"></i>
+            @item.MenuDescription
+            <i class="metismenu-state-icon pe-7s-angle-down caret-left"></i>
+        </a></li>
+        }
+        }
+
+<li>
+
+        </li>
+    </ul>
+</div>
+

@@ -1,0 +1,131 @@
+﻿@model Reservations.Models.SMSA_Organization_ST
+@{
+    ViewBag.Title = "MealType(s)";
+    Layout = "../../../../Views/_Shared/_Layout.cshtml";
+}
+
+<div class="app-page-title">
+    <div class="page-title-wrapper">
+        <div class="page-title-heading">
+            <div class="page-title-icon">
+                <i class="pe-7s-drawer icon-gradient bg-happy-itmeo">
+                </i>
+            </div>
+            <div>
+                Organization(s)
+                <div class="page-title-subheading">
+                    The form is used to define the Organization.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="main-card mb-3 card">
+    <form class="form-horizontal" role="form" id="frmOrganization">
+        <div class="card-body">
+            <hr />
+            <div class="box-content alerts">
+                <div class="alert alert-danger" id="diverrorMessage" style="display:none;">
+                    <button type="button" class="close" onclick="closeDiv();" data-dismiss="alert">×</button>
+                    <label id="lblerrorMessage"></label>
+                </div>
+                <div class="alert alert-success" id="divMessage" style="display:none;">
+                    <button type="button" class="close" onclick="closeDiv();" data-dismiss="alert">×</button>
+                    <label id="lblMessage"></label>
+                </div>
+            </div>
+
+            @Html.HiddenFor(model => model.OrgID)
+            @Html.HiddenFor(model => model.Status)
+
+            <div class="row form-group">
+                <div class="col-2"></div>
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label">Title</label>
+                </div>
+                <div class="col-3">
+                    @Html.TextBoxFor(model => model.Title, new { id = "tbx_Title", @class = "form-control", style = "width:79%", placeholder = "Title" })
+                </div>
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label">User Name</label>
+                </div>
+                <div class="col-3">
+                    @Html.TextBoxFor(model => model.UserName, new { id = "tbx_UserName", @class = "form-control", style = "width:79%", placeholder = "User Name" })
+                </div>
+            </div>
+
+            <div class="row form-group">
+                <div class="col-2"></div>
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label">Refrence</label>
+                </div>
+                <div class="col-3">
+                    @Html.TextBoxFor(model => model.Reference, new { id = "tbx_Refrence", @class = "form-control", style = "width:79%", placeholder = "Refrence" })
+                </div>
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label">Org Type</label>
+                </div>
+                <div class="col-3">                    
+                    @Html.DropDownList("OrgType", null, "---- Select Org Type  ----",
+                    htmlAttributes: new { id = "ddl_orgtype", @class = "form-control", @data_rel = "chosen", style = "width:79%", maxlength = "50" })
+                </div>
+            </div>
+
+            <div class="row form-group">
+                <div class="col-2"></div>
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label">Reason</label>
+                </div>
+                <div class="col-7">
+                    @Html.TextAreaFor(model => model.Reason, new { id = "tbx_Reason", @class = "form-control", style = "width:91.5%", placeholder = "Reason" })
+                </div>
+            </div>
+
+            <div class="row form-group">
+                <div class="col-2"></div>
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label">Description</label>
+                </div>
+                <div class="col-7">
+                    @Html.TextAreaFor(model => model.Description, new { id = "tbx_Description", @class = "form-control", style = "width:91.5%", placeholder = "Description" })
+                </div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <button type="submit" class="mb-2 mr-2 btn btn-primary btn-sm">
+                <i class="fa fa-dot-circle-o"></i> Submit
+            </button>
+
+            <button type="button" class="mb-2 mr-2 btn btn-primary btn-sm" onclick="goBack('');">
+                <i class="fa fa-dot-circle-o"></i> Back
+            </button>
+        </div>
+    </form>
+</div>
+<script src="~/Content/vendor/jquery.validate.min.js"></script>
+<script type="text/javascript">
+    $('#frmOrganization').validate({
+        submitHandler: function (form) {
+            $.ajax({
+                url: '@Url.Action("Organization", "Organization", new { q = Request.QueryString["q"].ToString() })',
+                type: "POST",
+                data: $(form).serialize(),
+                success: function (response) {
+                    if (response.success === true) {
+                        goBack(response.response);
+                    }
+                    else {
+                        $('#lblMessage').text(response.response);
+                        $('#divMessage').show();
+                    }
+                }
+            });
+        }
+    });
+
+    function goBack(message) {
+        var url = '@Url.Action("OrganizationIndex", "Organization", new { q = Request.QueryString["q"].ToString() })&message=' + message;
+        window.location = url;
+    }
+</script>

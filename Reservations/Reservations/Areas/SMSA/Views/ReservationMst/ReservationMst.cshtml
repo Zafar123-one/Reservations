@@ -1,0 +1,302 @@
+﻿@model Reservations.Models.SMSA_ReservationMst_TR
+@{
+    ViewBag.Title = "HotelAllotmentMst(s)";
+    Layout = "../../../../Views/_Shared/_Layout.cshtml";
+}
+
+<div class="app-page-title">
+    <div class="page-title-wrapper">
+        <div class="page-title-heading">
+            <div class="page-title-icon">
+                <i class="pe-7s-drawer icon-gradient bg-happy-itmeo">
+                </i>
+            </div>
+            <div>
+                Reservation(s)
+                <div class="page-title-subheading">
+                    The form is used to define the Reservation.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="main-card mb-3 card">
+    <form class="form-horizontal" role="form" id="frmReservationMst">
+        <div class="card-body">
+            <hr />
+            <div class="box-content alerts">
+                <div class="alert alert-danger" id="diverrorMessage" style="display:none;">
+                    <button type="button" class="close" onclick="closeDiv();" data-dismiss="alert">×</button>
+                    <label id="lblerrorMessage"></label>
+                </div>
+                <div class="alert alert-success" id="divMessage" style="display:none;">
+                    <button type="button" class="close" onclick="closeDiv();" data-dismiss="alert">×</button>
+                    <label id="lblMessage"></label>
+                </div>
+            </div>
+
+            @Html.HiddenFor(model => model.ResId)
+
+            <div class="row form-group">
+                <div class="col-1"></div>
+                <div class="col-sm-2" style="text-align:right;">
+                    <label for="cc-payment" class="control-label">Reservation Date</label>
+                </div>
+                <div class="col-3">
+                    @Html.TextBoxFor(model => model.ResDate, new { id = "tbx_ResDate", @class = "form-control", data_toggle = "datepicker", style = "width:79%", placeholder = "MM/DD/YYY" })
+                </div>
+                <div class="col-sm-2" style="text-align:right;">
+                    <label for="cc-payment" class="control-label">Reservation Type</label>
+                </div>
+                <div class="col-3">
+                    @Html.DropDownList("ResType", null, "----- Select -----",
+                    htmlAttributes: new { id = "ddl_ResType", @class = "form-control", @data_rel = "chosen", style = "width:79%", maxlength = "50" })
+                </div>
+            </div>
+
+            <div class="row form-group">
+                <div class="col-1"></div>
+                <div class="col-sm-2" style="text-align:right;">
+                    <label for="cc-payment" class="control-label">Tentative On</label>
+                </div>
+                <div class="col-3">
+                    @Html.TextBoxFor(model => model.TentativeOn, new { id = "tbx_TentativeOn", @class = "form-control", data_toggle = "datepicker", style = "width:79%", placeholder = "MM/DD/YYY" })
+                </div>
+                <div class="col-sm-2" style="text-align:right;">
+                    <label for="cc-payment" class="control-label">Tentative By</label>
+                </div>
+                <div class="col-3">
+                    @Html.TextBoxFor(model => model.TentativeBy, new { id = "tbx_TentativeBy", @class = "form-control", style = "width:79%", placeholder = "Tentative By" })
+                </div>
+            </div>
+
+            <div class="row form-group">
+                <div class="col-1"></div>
+                <div class="col-sm-2" style="text-align:right;">
+                    <label for="cc-payment" class="control-label">Registration No</label>
+                </div>
+                <div class="col-3">
+                    @Html.TextBoxFor(model => model.RegistarNo, new { id = "tbx_RegistarNo", @class = "form-control", style = "width:79%", placeholder = "Registration No" })
+                </div>
+                <div class="col-sm-2" style="text-align:right;">
+                    <label for="cc-payment" class="control-label">Reservation By</label>
+                </div>
+                <div class="col-3">
+                    @Html.DropDownList("ResBy", null, "----- Select -----",
+                    htmlAttributes: new { id = "ddl_ResBy", @class = "form-control", @data_rel = "chosen", style = "width:79%", maxlength = "50" })
+                </div>
+            </div>
+
+            <div class="row form-group">
+                <div class="col-1"></div>
+                <div class="col-sm-2" style="text-align:right;">
+                    <label for="cc-payment" class="control-label">Sale Account</label>
+                </div>
+                <div class="col-3">
+                    @Html.DropDownList("SaleAccId", null, "----- Select -----",
+                    htmlAttributes: new { id = "ddl_SaleAccId", @class = "form-control", @data_rel = "chosen", style = "width:79%", maxlength = "50" })
+                </div>
+                <div class="col-sm-2" style="text-align:right;">
+                    <label for="cc-payment" class="control-label">First Name</label>
+                </div>
+                <div class="col-3">
+                    @Html.TextBoxFor(model => model.FirstName, new { id = "tbx_FirstName", @class = "form-control", style = "width:79%", placeholder = "First Name" })
+                </div>
+            </div>
+
+            <div class="row form-group">
+                <div class="col-1"></div>
+                <div class="col-sm-2" style="text-align:right;">
+                    <label for="cc-payment" class="control-label">Middle Name</label>
+                </div>
+                <div class="col-3">
+                    @Html.TextBoxFor(model => model.MiddleName, new { id = "tbx_MiddleName", @class = "form-control", style = "width:79%", placeholder = "Middle Name" })
+                </div>
+                <div class="col-sm-2" style="text-align:right;">
+                    <label for="cc-payment" class="control-label">Last Name</label>
+                </div>
+                <div class="col-3">
+                    @Html.TextBoxFor(model => model.LastName, new { id = "tbx_LastName", @class = "form-control", style = "width:79%", placeholder = "Last Name" })
+                </div>
+            </div>
+
+            <div class="row form-group">
+                <div class="col-1"></div>
+                <div class="col-sm-2" style="text-align:right;">
+                    <label for="cc-payment" class="control-label">Refrence No</label>
+                </div>
+                <div class="col-3">
+                    @Html.TextBoxFor(model => model.RefNo, new { id = "tbx_RefNo", @class = "form-control", style = "width:79%", placeholder = "Refrence No" })
+                </div>
+                <div class="col-sm-2" style="text-align:right;">
+                    <label for="cc-payment" class="control-label">Nationality</label>
+                </div>
+                <div class="col-3">
+                    @Html.DropDownList("NationalityId", null, "----- Select -----",
+                    htmlAttributes: new { id = "ddl_NationalityId", @class = "form-control", @data_rel = "chosen", style = "width:79%", maxlength = "50" })
+                </div>
+            </div>
+
+            <div class="row form-group">
+                <div class="col-1"></div>
+                <div class="col-sm-2" style="text-align:right;">
+                    <label for="cc-payment" class="control-label">Contact No</label>
+                </div>
+                <div class="col-3">
+                    @Html.TextBoxFor(model => model.ContactNo, new { id = "tbx_ContactNo", @class = "form-control", style = "width:79%", placeholder = "Contact No" })
+                </div>
+                <div class="col-sm-2" style="text-align:right;">
+                    <label for="cc-payment" class="control-label">Email</label>
+                </div>
+                <div class="col-3">
+                    @Html.TextBoxFor(model => model.Email, new { id = "tbx_Email", @class = "form-control", style = "width:79%", placeholder = "Email" })
+                </div>
+            </div>
+
+            <div class="row form-group">
+                <div class="col-1"></div>
+                <div class="col-sm-2" style="text-align:right;">
+                    <label for="cc-payment" class="control-label">Passport No</label>
+                </div>
+                <div class="col-3">
+                    @Html.TextBoxFor(model => model.PassportNo, new { id = "tbx_PassportNo", @class = "form-control", style = "width:79%", placeholder = "Passport No" })
+                </div>
+                <div class="col-sm-2" style="text-align:right;">
+                    <label for="cc-payment" class="control-label">Expiry Date</label>
+                </div>
+                <div class="col-3">
+                    @Html.TextBoxFor(model => model.ExpiryDate, new { id = "tbx_ExpiryDate", @class = "form-control", data_toggle = "datepicker", style = "width:79%", placeholder = "MM/DD/YYY" })
+                </div>
+            </div>
+
+        </div>
+
+        <div id="ReservationDtl" style="overflow:scroll;">
+            @Html.Partial("_reservationDtl")
+        </div>
+
+        <div class="card-footer">
+            <button type="submit" class="mb-2 mr-2 btn btn-primary btn-sm">
+                <i class="fa fa-dot-circle-o"></i> Submit
+            </button>
+            <button type="button" onclick="PrintInvoice()" class="mb-2 mr-2 btn btn-primary btn-sm">
+                <i class="fa fa-dot-circle-o"></i> Print
+            </button>
+
+            <button type="button" class="mb-2 mr-2 btn btn-primary btn-sm" onclick="goBack('');">
+                <i class="fa fa-dot-circle-o"></i> Back
+            </button>
+
+            <div class="col-sm-7" style="text-align:right;">
+                <label for="cc-payment" class="control-label">Total Amount</label>
+            </div>
+            <div class="col-2">
+                @*<input type="text" name="total" id="total" readonly />*@
+                @Html.TextBoxFor(model => model.TotalAmount, new { id = "tbx_TotalAmount", @class = "form-control", style = "width:100%", placeholder = "Total Amount" })  
+            </div>
+        </div>
+    </form>
+
+</div>
+
+<script src="~/Content/vendor/jquery.validate.min.js"></script>
+<script type="text/javascript">
+
+    $('#frmReservationMst').validate({
+
+        submitHandler: function (form) {
+            $(":disabled", $('#frmReservationMst')).removeAttr("disabled");
+            $.ajax({
+                url: '@Url.Action("ReservationMst", "ReservationMst", new { q = Request.QueryString["q"].ToString() })',
+                type: "POST",
+                data: $(form).serialize(),
+                success: function (response) {
+                    if (response.success === true) {
+                        goBack(response.response);
+                    }
+                    else {
+                        $('#lblMessage').text(response.response);
+                        $('#divMessage').show();
+                    }
+                }
+            });
+
+        }
+    });
+
+    function goBack(message) {
+        var url = '@Url.Action("Index", "ReservationMst", new { q = Request.QueryString["q"].ToString() })&message=' + message;
+        window.location = url;
+    }
+
+    function PrintInvoice(){
+        var refnum = $("#tbx_RefNo").val();
+        var resno = @Request.QueryString["Code"].ToString();
+        var fileType = "PDF";
+        var URL = '@Url.Action("GetInvoiceRes", "Report")?invoNo=' + refnum + "&resno=" + resno + "&fileType=" + fileType;
+        window.open(URL, '_blank');
+    }
+
+
+    function AddRowReservation() {
+        $.ajax({
+            url: '@Url.Action("AddRowReservationDtl", "ReservationMst", new { q = Request.QueryString["q"].ToString() })',
+            type: "POST",
+            data: $('form').serialize(),
+            success: function (data) {
+                $('#ReservationDtl').html(data);
+            }
+        });
+    }
+
+    $('#tbx_TentativeOn').attr("disabled", true);
+    $('#tbx_TentativeBy').attr("disabled", true);
+    $('#tbx_RegistarNo').attr("disabled", true);
+    $('#ddl_SaleAccId').attr("disabled", true);
+
+    $(function () {
+        $('#ddl_ResType').change(function () {
+            if ($('#ddl_ResType').val() == 'D') {
+
+                $("#tbx_TentativeOn").val('');
+                $("#tbx_TentativeBy").val('');
+                $("#tbx_RegistarNo").val('');
+                $('#tbx_TentativeOn').attr("disabled", true);
+                $('#tbx_TentativeBy').attr("disabled", true);
+                $('#tbx_RegistarNo').attr("disabled", true);
+
+            }
+            else if ($('#ddl_ResType').val() == 'T') {
+
+                $('#tbx_TentativeOn').removeAttr('disabled');
+                $('#tbx_TentativeBy').removeAttr('disabled');
+                $('#tbx_RegistarNo').removeAttr('disabled');
+            }
+            else {
+                alert('Please select the Reservation Type.');
+            }
+        });
+
+    });
+
+    $(function () {
+        $('#ddl_ResBy').change(function () {
+            if ($('#ddl_ResBy').val() == 'I') {
+
+                $('#ddl_SaleAccId').attr("disabled", true);
+                $("#ddl_SaleAccId").prop('selectedIndex', 0);
+
+            }
+            else if ($('#ddl_ResBy').val() == 'A') {
+
+                $('#ddl_SaleAccId').removeAttr('disabled');
+
+            }
+            else {
+                alert('Please select the Reservation Type.');
+            }
+        });
+
+    });
+
+</script>

@@ -1,0 +1,241 @@
+﻿@model Reservations.Models.SRCC_SalesAccount_ST
+@{
+    ViewBag.Title = "SalesAccount(s)";
+    Layout = "../../../../Views/_Shared/_Layout.cshtml";
+}
+
+<div class="app-page-title">
+    <div class="page-title-wrapper">
+        <div class="page-title-heading">
+            <div class="page-title-icon">
+                <i class="pe-7s-drawer icon-gradient bg-happy-itmeo">
+                </i>
+            </div>
+            <div>
+                SalesAccount(s)
+                <div class="page-title-subheading">
+                    The form is used to define the Sales Account.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="main-card mb-3 card">
+    <form class="form-horizontal" role="form" id="frmSalesAccount">
+        <div class="card-body">
+            <hr />
+            <div class="box-content alerts">
+                <div class="alert alert-danger" id="diverrorMessage" style="display:none;">
+                    <button type="button" class="close" onclick="closeDiv();" data-dismiss="alert">×</button>
+                    <label id="lblerrorMessage"></label>
+                </div>
+                <div class="alert alert-success" id="divMessage" style="display:none;">
+                    <button type="button" class="close" onclick="closeDiv();" data-dismiss="alert">×</button>
+                    <label id="lblMessage"></label>
+                </div>
+            </div>
+
+            @Html.HiddenFor(model => model.SaleAccId)
+
+            <div class="row form-group">                
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">Organization</label>
+                </div>
+                <div class="col-4">
+                    @Html.DropDownList("OrgID", null, "---- Select Organization  ----",
+                    htmlAttributes: new { id = "ddl_organization", @class = "form-control", @data_rel = "chosen", style = "width:79%", maxlength = "50", @onchange = "GetddlCompany(this.value)" })
+                </div>
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label float-right">Company</label>
+                </div>
+                <div class="col-4">
+                    @Html.DropDownList("CompanyId", null, "---- Select Company ----",
+                    htmlAttributes: new { id = "ddl_CompanyId", @class = "form-control", @data_rel = "chosen", style = "width:79%", maxlength = "50", @disabled = "disabled" })
+                    @*@onchange = "GetddlHotel(this.value)"*@
+                </div>
+                <div class="col-1"></div>
+            </div>
+            <div class="row form-group">
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">Sales Account</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.SaleAccount, new { id = "tbx_SaleAccount", @class = "form-control", style = "width:79%", placeholder = "Sale Account" })
+                </div>
+
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label float-right">Type</label>
+                </div>
+                <div class="col-4">
+                    @Html.DropDownList("AccountType", null, "---- Account Type ----",
+                    htmlAttributes: new { id = "ddl_accountType", @class = "form-control", @data_rel = "chosen", style = "width:79%", maxlength = "50" })
+                </div>
+                <div class="col-1"></div>
+            </div>
+            <div class="row form-group">                
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">Area</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.Area, new { id = "tbx_Area", @class = "form-control", style = "width:79%", placeholder = "Area" })
+
+                </div>
+
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label float-right">Phone</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.Phone, new { id = "tbx_Phone", @class = "form-control", style = "width:79%", placeholder = "Phone" })
+
+                </div>
+                <div class="col-1"></div>
+            </div>
+            <div class="row form-group">                
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">Mobile</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.Mobile, new { id = "tbx_Mobile", @class = "form-control", style = "width:79%", placeholder = "Mobile" })
+
+                </div>
+
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label float-right">Credit</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.CreditLimit, new { id = "tbx_CreditLimit", @class = "form-control", style = "width:79%", placeholder = "Credit Limit" })
+
+                </div>
+                <div class="col-1"></div>
+            </div>
+            <div class="row form-group">                
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">IBAN</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.IBAN, new { id = "tbx_IBAN", @class = "form-control", style = "width:79%", placeholder = "IBAN" })
+
+                </div>
+
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label float-right">Acc #</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.AccountNo, new { id = "tbx_AccountNo", @class = "form-control", style = "width:79%", placeholder = "Account No" })
+
+                </div>
+                <div class="col-1"></div>
+            </div>
+            <div class="row form-group">                
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">Swift Code</label>
+                </div>
+                <div class="col-8">
+                    @Html.TextBoxFor(model => model.SwiftCode, new { id = "tbx_SwiftCode", @class = "form-control", style = "width:100%", placeholder = "Swift Code" })
+                </div>
+                <div class="col-2"></div>
+
+            </div>
+
+            <div class="row form-group">                
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">Bank</label>
+                </div>
+                <div class="col-8">
+                    @Html.DropDownList("BankId", null, "---- Select Bank ----",
+                    htmlAttributes: new { id = "ddl_bankId", @class = "form-control", @data_rel = "chosen", style = "width: 100%", maxlength = "50" })
+                </div>
+                <div class="col-2"></div>
+
+            </div>
+
+            <div class="row form-group">                
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">Parent</label>
+                </div>
+                <div class="col-8">
+                    @Html.DropDownList("ParentSaleId", null, "---- Select Parent ----",
+                    htmlAttributes: new { id = "ddl_ParentSaleId", @class = "form-control", @data_rel = "chosen", style = "width: 100%", maxlength = "50" })
+                </div>
+                <div class="col-2"></div>
+            </div>
+            <div class="row form-group">                
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">Address</label>
+                </div>
+                <div class="col-8">
+                    @Html.TextAreaFor(model => model.Address, new { id = "tbx_Address", @class = "form-control", style = "width:100%", placeholder = "Address" })
+                </div>
+                <div class="col-2"></div>
+            </div>
+
+        </div>
+        <div class="card-footer">
+            <button type="submit" class="mb-2 mr-2 btn btn-primary btn-sm">
+                <i class="fa fa-dot-circle-o"></i> Submit
+            </button>
+
+            <button type="button" class="mb-2 mr-2 btn btn-primary btn-sm" onclick="goBack('');">
+                <i class="fa fa-dot-circle-o"></i> Back
+            </button>
+        </div>
+    </form>
+</div>
+<script src="~/Content/vendor/jquery.validate.min.js"></script>
+<script type="text/javascript">
+    $('#frmSalesAccount').validate({
+        submitHandler: function (form) {
+            $.ajax({
+                url: '@Url.Action("SalesAccount", "SalesAccount", new { q = Request.QueryString["q"].ToString() })',
+                type: "POST",
+                data: $(form).serialize(),
+                success: function (response) {
+                    if (response.success === true) {
+                        goBack(response.response);
+                    }
+                    else {
+                        $('#lblMessage').text(response.response);
+                        $('#divMessage').show();
+                    }
+                }
+            });
+        }
+    });
+
+    function goBack(message) {
+        window.location = '/SRCC/SalesAccount/SalesAccountIndex?q=@Request.QueryString["q"].ToString()&message=' + message;
+    }
+
+    function GetddlCompany(codeval) {
+        let cval = codeval;
+        //console.log(cval);
+        if (cval == null || cval == "") {
+            $("#ddl_CompanyId").attr('disabled', true);
+            $("#ddl_CompanyId").empty();
+        }
+
+        jQuery.ajax({
+            url: '@Url.Action("GetddlCompanyMst", "SalesAccount", new {q = Request.QueryString["q"]})',
+            type: "POST",
+            data: { code: codeval },
+            success: function(response) {
+                if (response.success === true) {
+                    $("#ddl_CompanyId").attr('disabled', false);
+                    $("#ddl_CompanyId").empty();
+                    var data = response.data;
+                    //console.log(data);
+                    var options = '';
+                    options += '<option value="">---- Select Company ----</option>';
+                    for (var i = 0; i < data.length; i++) {
+                        options += '<option value="' + data[i].CompanyID + '">' + data[i].CompanyName + '</option>';
+                    }
+                    $("#ddl_CompanyId").html(options);
+                } else if (response.success === false) {
+                    $('#lblerrorMessage').html(response.response);
+                    $('#diverrorMessage').show();
+                }
+            }
+        });
+    }
+</script>

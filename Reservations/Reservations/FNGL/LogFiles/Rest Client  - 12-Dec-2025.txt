@@ -1,0 +1,26 @@
+============================ Start Error ========================================================
+Time : 3:35:20 PM
+
+Error : One or more errors occurred.
+
+StackTrace  :    at System.Threading.Tasks.Task`1.GetResultCore(Boolean waitCompletionNotification)
+   at Reservations.Models.UsersClient.GetEntityList[T](String url) in E:\Res\Reservations (2)\Reservations\Reservations\Models\UsersClient.cs:line 21
+
+TargetSite   : TResult GetResultCore(Boolean)
+Line No.  :User Client Service : One or more errors occurred.
+============================= End Error =========================================================
+
+
+============================ Start Error ========================================================
+Time : 3:37:11 PM
+
+Error : One or more errors occurred.
+
+StackTrace  :    at System.Threading.Tasks.Task`1.GetResultCore(Boolean waitCompletionNotification)
+   at Reservations.Models.UsersClient.GetEntityList[T](String url) in E:\Res\Reservations (2)\Reservations\Reservations\Models\UsersClient.cs:line 21
+
+TargetSite   : TResult GetResultCore(Boolean)
+Line No.  :User Client Service : One or more errors occurred.
+============================= End Error =========================================================
+
+

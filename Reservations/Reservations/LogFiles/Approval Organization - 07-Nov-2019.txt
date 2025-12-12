@@ -1,0 +1,156 @@
+============================ Start Error ========================================================
+Time : 3:47:01 PM
+
+Error : Object reference not set to an instance of an object.
+
+StackTrace  :    at Reservations.Controllers.OrganizationController.IsApproved(Int32 OrgId, String status, Nullable`1 user, Nullable`1 OrgCode, Nullable`1 CompanyCode)
+
+TargetSite   : System.Web.Mvc.ActionResult IsApproved(Int32, System.String, System.Nullable`1[System.Int32], System.Nullable`1[System.Int32], System.Nullable`1[System.Int32])
+Line No.  :Object reference not set to an instance of an object.
+============================= End Error =========================================================
+
+
+============================ Start Error ========================================================
+Time : 3:47:03 PM
+
+Error : Object reference not set to an instance of an object.
+
+StackTrace  :    at Reservations.Controllers.OrganizationController.IsApproved(Int32 OrgId, String status, Nullable`1 user, Nullable`1 OrgCode, Nullable`1 CompanyCode)
+
+TargetSite   : System.Web.Mvc.ActionResult IsApproved(Int32, System.String, System.Nullable`1[System.Int32], System.Nullable`1[System.Int32], System.Nullable`1[System.Int32])
+Line No.  :Object reference not set to an instance of an object.
+============================= End Error =========================================================
+
+
+============================ Start Error ========================================================
+Time : 3:47:05 PM
+
+Error : Object reference not set to an instance of an object.
+
+StackTrace  :    at Reservations.Controllers.OrganizationController.IsApproved(Int32 OrgId, String status, Nullable`1 user, Nullable`1 OrgCode, Nullable`1 CompanyCode)
+
+TargetSite   : System.Web.Mvc.ActionResult IsApproved(Int32, System.String, System.Nullable`1[System.Int32], System.Nullable`1[System.Int32], System.Nullable`1[System.Int32])
+Line No.  :Object reference not set to an instance of an object.
+============================= End Error =========================================================
+
+
+============================ Start Error ========================================================
+Time : 3:52:00 PM
+
+Error : Object reference not set to an instance of an object.
+
+StackTrace  :    at Reservations.Controllers.OrganizationController.IsApproved(Int32 OrgId, String status, Nullable`1 user, Nullable`1 OrgCode, Nullable`1 CompanyCode)
+
+TargetSite   : System.Web.Mvc.ActionResult IsApproved(Int32, System.String, System.Nullable`1[System.Int32], System.Nullable`1[System.Int32], System.Nullable`1[System.Int32])
+Line No.  :Object reference not set to an instance of an object.
+============================= End Error =========================================================
+
+
+============================ Start Error ========================================================
+Time : 3:52:01 PM
+
+Error : Object reference not set to an instance of an object.
+
+StackTrace  :    at Reservations.Controllers.OrganizationController.IsApproved(Int32 OrgId, String status, Nullable`1 user, Nullable`1 OrgCode, Nullable`1 CompanyCode)
+
+TargetSite   : System.Web.Mvc.ActionResult IsApproved(Int32, System.String, System.Nullable`1[System.Int32], System.Nullable`1[System.Int32], System.Nullable`1[System.Int32])
+Line No.  :Object reference not set to an instance of an object.
+============================= End Error =========================================================
+
+
+============================ Start Error ========================================================
+Time : 3:54:06 PM
+
+Error : Object reference not set to an instance of an object.
+
+StackTrace  :    at Reservations.Controllers.OrganizationController.IsApproved(Int32 OrgId, String status, Nullable`1 user, Nullable`1 OrgCode, Nullable`1 CompanyCode)
+
+TargetSite   : System.Web.Mvc.ActionResult IsApproved(Int32, System.String, System.Nullable`1[System.Int32], System.Nullable`1[System.Int32], System.Nullable`1[System.Int32])
+Line No.  :Object reference not set to an instance of an object.
+============================= End Error =========================================================
+
+
+============================ Start Error ========================================================
+Time : 3:54:15 PM
+
+Error : Object reference not set to an instance of an object.
+
+StackTrace  :    at Reservations.Controllers.OrganizationController.IsApproved(Int32 OrgId, String status, Nullable`1 user, Nullable`1 OrgCode, Nullable`1 CompanyCode)
+
+TargetSite   : System.Web.Mvc.ActionResult IsApproved(Int32, System.String, System.Nullable`1[System.Int32], System.Nullable`1[System.Int32], System.Nullable`1[System.Int32])
+Line No.  :Object reference not set to an instance of an object.
+============================= End Error =========================================================
+
+
+============================ Start Error ========================================================
+Time : 4:08:05 PM
+
+Error : Object reference not set to an instance of an object.
+
+StackTrace  :    at Reservations.Controllers.OrganizationController.IsApproved(Int32 OrgId, String status, Nullable`1 user, Nullable`1 OrgCode, Nullable`1 CompanyCode)
+
+TargetSite   : System.Web.Mvc.ActionResult IsApproved(Int32, System.String, System.Nullable`1[System.Int32], System.Nullable`1[System.Int32], System.Nullable`1[System.Int32])
+Line No.  :Object reference not set to an instance of an object.
+============================= End Error =========================================================
+
+
+============================ Start Error ========================================================
+Time : 4:08:10 PM
+
+Error : Object reference not set to an instance of an object.
+
+StackTrace  :    at Reservations.Controllers.OrganizationController.IsApproved(Int32 OrgId, String status, Nullable`1 user, Nullable`1 OrgCode, Nullable`1 CompanyCode)
+
+TargetSite   : System.Web.Mvc.ActionResult IsApproved(Int32, System.String, System.Nullable`1[System.Int32], System.Nullable`1[System.Int32], System.Nullable`1[System.Int32])
+Line No.  :Object reference not set to an instance of an object.
+============================= End Error =========================================================
+
+
+============================ Start Error ========================================================
+Time : 4:19:17 PM
+
+Error : Object reference not set to an instance of an object.
+
+StackTrace  :    at Reservations.Controllers.OrganizationController.IsApproved(Int32 OrgId, String status, Nullable`1 user, Nullable`1 OrgCode, Nullable`1 CompanyCode)
+
+TargetSite   : System.Web.Mvc.ActionResult IsApproved(Int32, System.String, System.Nullable`1[System.Int32], System.Nullable`1[System.Int32], System.Nullable`1[System.Int32])
+Line No.  :Object reference not set to an instance of an object.
+============================= End Error =========================================================
+
+
+============================ Start Error ========================================================
+Time : 4:20:51 PM
+
+Error : Object reference not set to an instance of an object.
+
+StackTrace  :    at Reservations.Controllers.OrganizationController.IsApproved(Int32 OrgId, String status, Nullable`1 user, Nullable`1 OrgCode, Nullable`1 CompanyCode)
+
+TargetSite   : System.Web.Mvc.ActionResult IsApproved(Int32, System.String, System.Nullable`1[System.Int32], System.Nullable`1[System.Int32], System.Nullable`1[System.Int32])
+Line No.  :Object reference not set to an instance of an object.
+============================= End Error =========================================================
+
+
+============================ Start Error ========================================================
+Time : 4:57:36 PM
+
+Error : Object reference not set to an instance of an object.
+
+StackTrace  :    at Reservations.Controllers.OrganizationController.IsApproved(Int32 OrgId, String status, Nullable`1 user, Nullable`1 OrgCode, Nullable`1 CompanyCode) in D:\Irfan Working Folder\SIT\Reservation System\Reservations\Reservations\Controllers\OrganizationController.cs:line 35
+
+TargetSite   : System.Web.Mvc.ActionResult IsApproved(Int32, System.String, System.Nullable`1[System.Int32], System.Nullable`1[System.Int32], System.Nullable`1[System.Int32])
+Line No.  :Object reference not set to an instance of an object.
+============================= End Error =========================================================
+
+
+============================ Start Error ========================================================
+Time : 4:58:07 PM
+
+Error : Object reference not set to an instance of an object.
+
+StackTrace  :    at Reservations.Controllers.OrganizationController.IsApproved(Int32 OrgId, String status, Nullable`1 user, Nullable`1 OrgCode, Nullable`1 CompanyCode) in D:\Irfan Working Folder\SIT\Reservation System\Reservations\Reservations\Controllers\OrganizationController.cs:line 35
+
+TargetSite   : System.Web.Mvc.ActionResult IsApproved(Int32, System.String, System.Nullable`1[System.Int32], System.Nullable`1[System.Int32], System.Nullable`1[System.Int32])
+Line No.  :Object reference not set to an instance of an object.
+============================= End Error =========================================================
+
+

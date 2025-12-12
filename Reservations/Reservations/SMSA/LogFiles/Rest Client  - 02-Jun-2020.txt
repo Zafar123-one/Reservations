@@ -1,0 +1,15 @@
+============================ Start Error ========================================================
+Time : 1:04:14 PM
+
+Error : One or more errors occurred.
+
+StackTrace  :    at System.Threading.Tasks.Task.ThrowIfExceptional(Boolean includeTaskCanceledExceptions)
+   at System.Threading.Tasks.Task`1.GetResultCore(Boolean waitCompletionNotification)
+   at System.Threading.Tasks.Task`1.get_Result()
+   at Reservations.Models.UsersClient.InsertEntity[T](String url, T entity)
+
+TargetSite   : Void ThrowIfExceptional(Boolean)
+Line No.  :User Client Service : One or more errors occurred.
+============================= End Error =========================================================
+
+

@@ -1,0 +1,176 @@
+﻿@model  Reservations.Models.SMSA_HotelAllotmentMst_TR
+
+@*<script src="~/Content/assets/scripts/main.js"></script>*@
+<script src="~/Scripts/jquery-3.3.1.min.js"></script>
+<script>
+
+    function ValidationFromTo(i) {
+        var StartDate = $("#tbx_EffFrom" + i).val();
+        var EndDate = $("#tbx_EffTo" + i).val();
+
+        var eDate = new Date(EndDate);
+        var sDate = new Date(StartDate);
+
+        if (StartDate != '' && StartDate != '' && sDate > eDate) {
+
+            $("#tbx_EffFrom" + i).val('');
+            $("#tbx_EffTo" + i).val('');
+            $("#tbx_totalNight" + i).val('');
+            $("#tbx_ratePerNight" + i).val('');
+            $("#tbx_totalAmount" + i).val('');
+            $("#ddl_mealType" + i).val('0');
+            $("#tbx_mealAmount" + i).val('');
+            $("#tbx_netTotal" + i).val('');
+            alert("Please ensure that the End Date is greater than or equal to the Start Date.");
+            return false;
+        }
+        else {
+            if (sDate <= eDate) {
+                var days = (eDate - sDate) / (1000 * 60 * 60 * 24);
+                var date = $("#tbx_totalNight" + i).val(Math.round(days + 1));
+            }
+        }
+    }
+
+    function ValidateAmount(i) {
+
+        var totalnight = $('#tbx_totalNight' + i).val();
+        var ratepernight = $('#tbx_ratePerNight' + i).val();
+
+        if (totalnight != '' && ratepernight != '') {
+            var result = totalnight * ratepernight;
+            var rate = $("#tbx_totalAmount" + i).val(result);
+
+        }
+        else {
+            return false;
+        }
+    }
+
+    function ValidateNetAmount(i) {
+
+        var mealamount = $('#tbx_mealAmount' + i).val();
+        var totalamount = $('#tbx_totalAmount' + i).val();
+
+        if (mealamount != '' && totalamount != '') {
+            var result = parseInt(totalamount) + parseInt(mealamount);
+            var rate = $("#tbx_netTotal" + i).val(result);
+
+        }
+        else {
+            return false;
+        }
+    }
+
+</script>
+
+<table id="tbhotelAllotment" class="table table-hover table-striped table-bordered dataTable dtr-inline" role="grid" style="width:150% !important;">
+    <thead style="background-color: #1289ce;color: white;" class="white">
+        <tr>
+            <th style="width:5%">Title</th>
+            <th style="width:10%">Room Type</th>
+            <th style="width:8%">Total Room</th>
+            <th style="width:10%">Hotel View</th>
+            <th style="width:7%">From Date</th>
+            <th style="width:7%">To Date</th>
+            <th style="width:7%">Total Night</th>
+            <th style="width:8%">Rate Per Night</th>
+            <th style="width:7%">Total Amount</th>
+            <th style="width:10%">Meal Type</th>
+            <th style="width:7%">Meal Amount</th>
+            <th style="width:7%">Net Amount</th>
+            <th style="width:7%; text-align: center;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.AllotmentDtl != null)
+        {
+            for (int i = 0; i < Model.AllotmentDtl.Count(); i++)
+            {
+                <tr>
+                    @Html.HiddenFor(model => Model.AllotmentDtl[i].AllotmentDtlId)
+                    @Html.HiddenFor(model => Model.AllotmentDtl[i].AllotementId)
+                    @Html.HiddenFor(model => Model.AllotmentDtl[i].ConsumedRooms)
+
+                    <td>
+                        @Html.TextBoxFor(model => model.AllotmentDtl[i].Title, new { @class = "form-control", style = "width:100%", maxlength = "30%", type = "text", placeholder = "Title" })
+                    </td>
+                    <td>
+                        @Html.DropDownListFor(model => Model.AllotmentDtl[i].RoomTypeId, new SelectList(ViewBag.RoomTypeId, "RoomTypeId", "Description", Model.AllotmentDtl[i].RoomTypeId), "-----Select-----", new { @class = "form-control", style = "width: 98%" })
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(model => model.AllotmentDtl[i].TotalRooms, new { @class = "form-control", style = "width:100%", maxlength = "30%", type = "text", placeholder = "Total Rooms" })
+                    </td>
+                    <td>
+                        @Html.DropDownListFor(model => Model.AllotmentDtl[i].HViewId, new SelectList(ViewBag.HViewId, "HViewId", "Description", Model.AllotmentDtl[i].HViewId), "-----Select-----", new { @class = "form-control", style = "width: 98%" })
+                    </td>
+                    <td>
+
+                        @*@Html.TextBoxFor(model => model.AllotmentDtl[i].EffFrom, new { id = "tbx_EffFrom" + i, @class = "form-control", data_toggle = "datepicker", style = "width:100%", placeholder = "MM/DD/YYY", onchange = "ValidationFromTo(" + i + ")" })*@
+
+                        @Html.TextBoxFor(model => model.AllotmentDtl[i].EffFrom, new { id = "tbx_EffFrom" + i, @class = "form-control datepicker", data_toggle = "datepicker", style = "width:100%", placeholder = "MM/DD/YYY", onchange = "ValidationFromTo(" + i + ")" })
+
+                    </td>
+                    <td>
+
+                        @*@Html.TextBoxFor(model => model.AllotmentDtl[i].EffTo, new { id = "tbx_EffTo" + i, @class = "form-control", data_toggle = "datepicker", style = "width:100%", placeholder = "MM/DD/YYY", onchange = "ValidationFromTo(" + i + ")" })*@
+
+                        @Html.TextBoxFor(model => model.AllotmentDtl[i].EffTo, new { id = "tbx_EffTo" + i, @class = "form-control datepicker", data_toggle = "datepicker", style = "width:100%", placeholder = "MM/DD/YYY", onchange = "ValidationFromTo(" + i + ")" })
+
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(model => model.AllotmentDtl[i].TotalNights, new { id = "tbx_totalNight" + i, @class = "form-control", style = "width:100%", maxlength = "30%", type = "text", placeholder = "Total Nights", @readonly = "readonly" }) @*disabled= "disabled"*@
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(model => model.AllotmentDtl[i].RatePerNight, new { id = "tbx_ratePerNight" + i, @class = "form-control", style = "width:100%", maxlength = "30%", type = "text", placeholder = "Rate Per Night", onchange = "ValidateAmount(" + i + ")" })
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(model => model.AllotmentDtl[i].TotalAmount, new { id = "tbx_totalAmount" + i, @class = "form-control", style = "width:100%", maxlength = "30%", type = "text", placeholder = "Amount", @readonly = "readonly" })  @*disabled = "disabled"*@
+                    </td>
+                    <td>
+                        @Html.DropDownListFor(model => Model.AllotmentDtl[i].MealTypeId, new SelectList(ViewBag.MealTypeId, "MealTypeId", "Description", Model.AllotmentDtl[i].MealTypeId), "-----Select-----", new { id = "ddl_mealType", @class = "form-control", style = "width: 98%" })
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(model => model.AllotmentDtl[i].MealAmount, new { id = "tbx_mealAmount" + i, @class = "form-control", style = "width:100%", maxlength = "30%", type = "text", placeholder = "Amount", onchange = "ValidateNetAmount(" + i + ")" })
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(model => model.AllotmentDtl[i].NetTotal, new { id = "tbx_netTotal" + i, @class = "form-control", style = "width:100%", maxlength = "30%", type = "text", placeholder = "Amount", @readonly = "readonly" }) @*disabled = "disabled"*@
+                    </td>
+
+                    <td class="center" style="text-align: center;">
+
+                        <button class="p-0 mr-3 btn btn-link" data-toggle="tooltip" type="button" data-placement="top" title="Add" onclick="AddRowAllotement()">
+                            <i class="icon text-primary ion-android-add-circle"></i>
+                        </button>
+
+                        <button class="p-0 mr-3 btn btn-link" data-toggle="modal" type="button" data-target="#myModal" data-placement="top" title="Delete" onclick="DeleteRow(@Model.AllotmentDtl[i].AllotmentDtlId,@Model.AllotmentId)">
+                            <i class="icon text-primary ion-android-delete"></i>
+                        </button>
+
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+<script>
+    function DeleteRow(codeval, id) {
+            $.ajax({
+                url: '@Url.Action("DeleteHotelAllotmentDtl", "HotelAllotmentMst")', //+ codeval ,
+                type: 'Post',
+                data: { code: codeval, id: id },
+            success: function (data) {
+                alert(data.response);
+                //console.log('yes');
+                var url = '@Url.Action("HotelAllotmentMst", "HotelAllotmentMst", new { q = Request.QueryString["q"].ToString() })&Code=' + id;
+                location.href = url;
+                //location.href = '/SMSA/HotelAllotmentMst/HotelAllotmentMst?Code=' + id;
+            },
+            error: function (data) {
+                console.log(data);
+            }
+        });
+    }
+</script>
+

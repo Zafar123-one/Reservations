@@ -1,0 +1,90 @@
+============================ Start Error ========================================================
+Time : 3:05:40 PM
+
+Error : Failure sending mail.
+
+StackTrace  :    at System.Net.Mail.SmtpClient.Send(MailMessage message)
+   at Reservations.Utility.sendMail(String to, String subject, String body)
+
+TargetSite   : Void Send(System.Net.Mail.MailMessage)
+Line No.  :Failure sending mail.
+============================= End Error =========================================================
+
+
+============================ Start Error ========================================================
+Time : 3:07:30 PM
+
+Error : The SMTP server requires a secure connection or the client was not authenticated. The server response was: 5.5.1 Authentication Required. Learn more at
+
+StackTrace  :    at System.Net.Mail.MailCommand.CheckResponse(SmtpStatusCode statusCode, String response)
+   at System.Net.Mail.MailCommand.Send(SmtpConnection conn, Byte[] command, MailAddress from, Boolean allowUnicode)
+   at System.Net.Mail.SmtpTransport.SendMail(MailAddress sender, MailAddressCollection recipients, String deliveryNotify, Boolean allowUnicode, SmtpFailedRecipientException& exception)
+   at System.Net.Mail.SmtpClient.Send(MailMessage message)
+   at Reservations.Utility.sendMail(String to, String subject, String body)
+
+TargetSite   : Void CheckResponse(System.Net.Mail.SmtpStatusCode, System.String)
+Line No.  :The SMTP server requires a secure connection or the client was not authenticated. The server response was: 5.5.1 Authentication Required. Learn more at
+============================= End Error =========================================================
+
+
+============================ Start Error ========================================================
+Time : 3:08:38 PM
+
+Error : The SMTP server requires a secure connection or the client was not authenticated. The server response was: 5.5.1 Authentication Required. Learn more at
+
+StackTrace  :    at System.Net.Mail.MailCommand.CheckResponse(SmtpStatusCode statusCode, String response)
+   at System.Net.Mail.MailCommand.Send(SmtpConnection conn, Byte[] command, MailAddress from, Boolean allowUnicode)
+   at System.Net.Mail.SmtpTransport.SendMail(MailAddress sender, MailAddressCollection recipients, String deliveryNotify, Boolean allowUnicode, SmtpFailedRecipientException& exception)
+   at System.Net.Mail.SmtpClient.Send(MailMessage message)
+   at Reservations.Utility.sendMail(String to, String subject, String body)
+
+TargetSite   : Void CheckResponse(System.Net.Mail.SmtpStatusCode, System.String)
+Line No.  :The SMTP server requires a secure connection or the client was not authenticated. The server response was: 5.5.1 Authentication Required. Learn more at
+============================= End Error =========================================================
+
+
+============================ Start Error ========================================================
+Time : 3:09:44 PM
+
+Error : The SMTP server requires a secure connection or the client was not authenticated. The server response was: 5.5.1 Authentication Required. Learn more at
+
+StackTrace  :    at System.Net.Mail.MailCommand.CheckResponse(SmtpStatusCode statusCode, String response)
+   at System.Net.Mail.MailCommand.Send(SmtpConnection conn, Byte[] command, MailAddress from, Boolean allowUnicode)
+   at System.Net.Mail.SmtpTransport.SendMail(MailAddress sender, MailAddressCollection recipients, String deliveryNotify, Boolean allowUnicode, SmtpFailedRecipientException& exception)
+   at System.Net.Mail.SmtpClient.Send(MailMessage message)
+   at Reservations.Utility.sendMail(String to, String subject, String body)
+
+TargetSite   : Void CheckResponse(System.Net.Mail.SmtpStatusCode, System.String)
+Line No.  :The SMTP server requires a secure connection or the client was not authenticated. The server response was: 5.5.1 Authentication Required. Learn more at
+============================= End Error =========================================================
+
+
+============================ Start Error ========================================================
+Time : 3:10:06 PM
+
+Error : The SMTP server requires a secure connection or the client was not authenticated. The server response was: 5.5.1 Authentication Required. Learn more at
+
+StackTrace  :    at System.Net.Mail.MailCommand.CheckResponse(SmtpStatusCode statusCode, String response)
+   at System.Net.Mail.MailCommand.Send(SmtpConnection conn, Byte[] command, MailAddress from, Boolean allowUnicode)
+   at System.Net.Mail.SmtpTransport.SendMail(MailAddress sender, MailAddressCollection recipients, String deliveryNotify, Boolean allowUnicode, SmtpFailedRecipientException& exception)
+   at System.Net.Mail.SmtpClient.Send(MailMessage message)
+   at Reservations.Utility.sendMail(String to, String subject, String body)
+
+TargetSite   : Void CheckResponse(System.Net.Mail.SmtpStatusCode, System.String)
+Line No.  :The SMTP server requires a secure connection or the client was not authenticated. The server response was: 5.5.1 Authentication Required. Learn more at
+============================= End Error =========================================================
+
+
+============================ Start Error ========================================================
+Time : 3:12:00 PM
+
+Error : Failure sending mail.
+
+StackTrace  :    at System.Net.Mail.SmtpClient.Send(MailMessage message)
+   at Reservations.Utility.sendMail(String to, String subject, String body)
+
+TargetSite   : Void Send(System.Net.Mail.MailMessage)
+Line No.  :Failure sending mail.
+============================= End Error =========================================================
+
+

@@ -1,0 +1,95 @@
+﻿@model Reservations.Models.FNGL_ControlAccounts_ST
+@{
+    ViewBag.Title = "ControlAccounts(s)";
+    Layout = "../../../../Views/_Shared/_Layout.cshtml";
+}
+
+<div class="app-page-title">
+    <div class="page-title-wrapper">
+        <div class="page-title-heading">
+            <div class="page-title-icon">
+                <i class="pe-7s-drawer icon-gradient bg-happy-itmeo">
+                </i>
+            </div>
+            <div>
+                Control Accounts(s)
+                <div class="page-title-subheading">
+                    The form is used to define the Control Accounts.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="main-card mb-3 card">
+    <form class="form-horizontal" role="form" id="frmControlAccounts">
+        <div class="card-body">
+            <hr />
+            <div class="box-content alerts">
+                <div class="alert alert-danger" id="diverrorMessage" style="display:none;">
+                    <button type="button" class="close" onclick="closeDiv();" data-dismiss="alert">×</button>
+                    <label id="lblerrorMessage"></label>
+                </div>
+                <div class="alert alert-success" id="divMessage" style="display:none;">
+                    <button type="button" class="close" onclick="closeDiv();" data-dismiss="alert">×</button>
+                    <label id="lblMessage"></label>
+                </div>
+            </div>
+
+            @Html.HiddenFor(model => model.ControlAccountId)
+
+            <div class="row form-group">                
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">Main Account</label>
+                </div>
+                <div class="col-4">
+                    @Html.DropDownList("MainAccountId", null, "---- Select Main Account  ----",
+                    htmlAttributes: new { id = "ddl_mainAccounts", @class = "form-control", @data_rel = "chosen", style = "width:79%", maxlength = "50" })
+                </div>
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label float-right">Account</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.AccountName, new { id = "tbx_AccountName", @class = "form-control", style = "width:79%", placeholder = "Account Name" })
+                </div>
+                <div class="col-1"></div>
+            </div>
+
+        </div>
+        <div class="card-footer">
+            <button type="submit" class="mb-2 mr-2 btn btn-primary btn-sm">
+                <i class="fa fa-dot-circle-o"></i> Submit
+            </button>
+
+            <button type="button" class="mb-2 mr-2 btn btn-primary btn-sm" onclick="goBack('');">
+                <i class="fa fa-dot-circle-o"></i> Back
+            </button>
+        </div>
+    </form>
+</div>
+<script src="~/Content/vendor/jquery.validate.min.js"></script>
+<script type="text/javascript">
+    $('#frmControlAccounts').validate({
+        submitHandler: function (form) {
+            $.ajax({
+                url: '@Url.Action("ControlAccounts", "ControlAccounts", new { q = Request.QueryString["q"].ToString() })',
+                type: "POST",
+                data: $(form).serialize(),
+                success: function (response) {
+                    if (response.success === true) {
+                        goBack(response.response);
+                    }
+                    else {
+                        $('#lblMessage').text(response.response);
+                        $('#divMessage').show();
+                    }
+                }
+            });
+        }
+    });
+
+    function goBack(message) {
+        window.location = '/FNGL/ControlAccounts/ControlAccountsIndex?q=@Request.QueryString["q"].ToString()&message=' + message;
+    }
+    
+</script>

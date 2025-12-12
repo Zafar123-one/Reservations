@@ -1,0 +1,138 @@
+﻿@model  Reservations.Models.SMSA_HotelMst_ST
+
+<table id="tbBank" class="table table-hover table-striped table-bordered dataTable dtr-inline" role="grid">
+    <thead style="background-color: #1289ce;color: white;" class="white">
+        <tr>
+            <th style="width:20%">Bank</th>
+            <th style="width:15%">Account</th>
+            <th style="width:15%">IBAN</th>
+            <th style="width:15%">Swift Code</th>
+            <th style="width:10%">Active</th>
+            <th style="width:10%">Billing</th>
+            <th style="width:15%; text-align: center;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.HotelBanks != null)
+        {
+            for (int i = 0; i < Model.HotelBanks.Count(); i++)
+            {
+                <tr>
+                    @Html.HiddenFor(model => Model.HotelBanks[i].HBankId)
+                    @Html.HiddenFor(model => Model.HotelBanks[i].HotelId)
+                    @Html.HiddenFor(model => model.HotelBanks[i].Active, new { id = "hdnActive" + i.ToString() })
+                    @Html.HiddenFor(model => model.HotelBanks[i].IsBilling, new { id = "hdnIsBilling" + i.ToString() })
+                    <td>
+                        @Html.DropDownListFor(model => Model.HotelBanks[i].BankId, new SelectList(ViewBag.BankId, "BankId", "BankName", Model.HotelBanks[i].BankId), "-----Select-----", new { @class = "form-control", style = "width: 98%" })
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(model => model.HotelBanks[i].AccountNo, new { @class = "form-control", style = "width:79%", maxlength = "15%", type = "text", placeholder = "Account" })
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(model => model.HotelBanks[i].IBAN, new { @class = "form-control", style = "width:79%", maxlength = "20%", type = "text", placeholder = "IBAN" })
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(model => model.HotelBanks[i].SwiftCode, new { @class = "form-control", style = "width:79%", maxlength = "30%", type = "text", placeholder = "Swift Code" })
+                    </td>
+                    <td>
+                        @if (Model.HotelBanks[i].Active != null)
+                        {
+                            if (Model.HotelBanks[i].Active == false)
+                            {
+                                @Html.CheckBox("Active", new { onchange = "chkValue1(this," + i.ToString() + ")" })
+                            }
+                            else
+                            {
+                                @Html.CheckBox("Active", new { @checked = "checked", onchange = "chkValue1(this," + i.ToString() + ")" })
+                            }
+                        }
+                        else
+                        {
+                            @Html.CheckBox("Active", new { onchange = "chkValue1(this," + i.ToString() + ")" })
+                        }
+
+                    </td>
+                    <td>
+                        @if (Model.HotelBanks[i].IsBilling != null)
+                        {
+                            if (Model.HotelBanks[i].IsBilling == false)
+                            {
+                                @Html.CheckBox("IsBilling", new { onchange = "chkValue2(this," + i.ToString() + ")" })
+                            }
+                            else
+                            {
+                                @Html.CheckBox("IsBilling", new { @checked = "checked", onchange = "chkValue2(this," + i.ToString() + ")" })
+                            }
+                        }
+                        else
+                        {
+                            @Html.CheckBox("IsBilling", new { onchange = "chkValue2(this," + i.ToString() + ")" })
+                        }
+
+
+                    </td>
+                    <td class="center" style="text-align: center;">
+
+                        <button class="p-0 mr-3 btn btn-link" data-toggle="tooltip" type="button" data-placement="top" title="Add" onclick="AddRowBanks()">
+                            <i class="icon text-primary ion-android-add-circle"></i>
+                        </button>
+
+                        <button class="p-0 mr-3 btn btn-link" data-toggle="tooltip" data-target="#myModal" data-placement="top" title="Delete" onclick="DeleteRow(@Model.HotelBanks[i].HBankId,@Model.HotelId)">
+                            <i class="icon text-primary ion-android-delete"></i>
+                        </button>
+
+                        @*<a href="#" onclick="AddRow()"><i class="mb-2 mr-2 btn btn-primary btn-sm"></i>Add&nbsp;</a>
+                          <a href="#" onclick="DeleteRow(@Model.HotelBanks[i].HBankId,@Model.HotelId)"><i class="glyphicon glyphicon-edit icon-white"></i>Delete&nbsp;</a>*@
+
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+<script>
+    function DeleteRow(codeval, id) {
+        var Con = confirm("Are you sure you want to delete this record?");
+        if (Con == true) {
+            $.ajax({
+                url: "@Url.Action("DeleteHotelBanks", "HotelBanks")", //+ codeval ,
+                type: 'Post',
+                data: { Code: codeval, id: id },
+                success: function (data) {
+                    //alert(data.response);
+                    //console.log('yes');
+                    //location.href = '/SMSA/HotelMst/HotelMst?Code=' + id;
+                    var url = '@Url.Action("HotelMst", "HotelMst")&Code=' + id;
+                    location.href = url;
+
+                },
+                error: function (data) {
+                    console.log(data);
+                }
+            });
+
+        }
+    }
+
+    function chkValue1(checkboxInput, index) {
+        console.log(checkboxInput.checked);
+        if (checkboxInput.checked) {
+            $('#hdnActive' + index).val(true);
+        } else {
+            $('#hdnActive' + index).val(false);
+        }
+    }
+
+    function chkValue2(checkboxInput, index) {
+        console.log(checkboxInput.checked);
+        if (checkboxInput.checked) {
+            $('#hdnIsBilling' + index).val(true);
+        } else {
+            $('#hdnIsBilling' + index).val(false);
+        }
+    }
+    
+</script>
+
+

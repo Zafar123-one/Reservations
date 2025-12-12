@@ -1,0 +1,209 @@
+﻿@model Reservations.Models.SMSA_CompanyMst_ST
+@{
+    ViewBag.Title = "Company(s)";
+    Layout = "../../../../Views/_Shared/_Layout.cshtml";
+}
+
+<div class="app-page-title">
+    <div class="page-title-wrapper">
+        <div class="page-title-heading">
+            <div class="page-title-icon">
+                <i class="pe-7s-drawer icon-gradient bg-happy-itmeo">
+                </i>
+            </div>
+            <div>
+                Company(s)
+                <div class="page-title-subheading">
+                    The form is used to define the Company.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="main-card mb-3 card">
+    <form class="form-horizontal" role="form" id="frmCompanyMst">
+        <div class="card-body">
+            <hr />
+            <div class="box-content alerts">
+                <div class="alert alert-danger" id="diverrorMessage" style="display:none;">
+                    <button type="button" class="close" onclick="closeDiv();" data-dismiss="alert">×</button>
+                    <label id="lblerrorMessage"></label>
+                </div>
+                <div class="alert alert-success" id="divMessage" style="display:none;">
+                    <button type="button" class="close" onclick="closeDiv();" data-dismiss="alert">×</button>
+                    <label id="lblMessage"></label>
+                </div>
+            </div>
+            
+            @Html.HiddenFor(model => model.CompanyID)
+            @Html.HiddenFor(model => model.IsActive, new { id = "hdnActive" })
+            @Html.HiddenFor(model => model.IsApproved, new { id = "hdnApproved" })
+
+            <div class="row form-group">
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">Organization</label>
+                </div>
+                <div class="col-4">
+                    @Html.DropDownList("OrgID", null, "---- Select Organization  ----",
+                    htmlAttributes: new { id = "ddl_organization", @class = "form-control", @data_rel = "chosen", style = "width:79%", maxlength = "50" })
+                </div>
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label float-right">Company</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.CompanyName, new { id = "tbx_CompanyName", @class = "form-control", style = "width:79%", placeholder = "Company Name" })
+                </div>
+                <div class="col-1"></div>
+            </div>
+
+            <div class="row form-group">
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">Est ID</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.EstID, new { id = "tbx_EstID", @class = "form-control", style = "width:79%", placeholder = "Est ID" })
+                </div>
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label float-right">Contact</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.ContactPerson, new { id = "tbx_ContactPerson", @class = "form-control", style = "width:79%", placeholder = "Contact Person" })
+                </div>
+                <div class="col-1"></div>
+            </div>
+
+            <div class="row form-group">
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">User</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.UserName, new { id = "tbx_UserName", @class = "form-control", style = "width:79%", placeholder = "User Name" })
+                </div>
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label float-right">Mobile</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.Mobile, new { id = "tbx_Mobile", @class = "form-control", style = "width:79%", placeholder = "Mobile" })
+                </div>
+                <div class="col-1"></div>
+            </div>
+
+            <div class="row form-group">
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">Email</label>
+                </div>
+                <div class="col-8">
+                    @Html.TextAreaFor(model => model.Email, new { id = "tbx_Email", @class = "form-control", style = "width:100%", placeholder = "Email" })
+                </div>
+                <div class="col-2"></div>
+            </div>
+
+            <div class="row form-group">
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">Address</label>
+                </div>
+                <div class="col-8">
+                    @Html.TextAreaFor(model => model.Address, new { id = "tbx_Address", @class = "form-control", style = "width:100%", placeholder = "Address" })
+                </div>
+                <div class="col-2"></div>
+            </div>
+
+            <div class="row form-group">
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">Active</label>
+                </div>
+                <div class="col-1">
+                    @if (Model != null)
+                    {
+                        if (Model.IsActive == "Y")
+                        {
+                            @Html.CheckBox("Active", new { onchange = "ChkMethodIsActive($(this))", @checked = "checked", @class = "form-control", style = "width:42%", })
+                        }
+                        else
+                        {
+                            @Html.CheckBox("Active", new { onchange = "ChkMethodIsActive($(this))", @class = "form-control", style = "width:42%", })
+                        }
+                    }
+                    else
+                    {
+                        @Html.CheckBox("Active", new { onchange = "ChkMethodIsActive($(this))", @class = "form-control", style = "width:42%", })
+                    }
+                </div>
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label float-right">Approve</label>
+                </div>
+                <div class="col-1">
+                    @if (Model != null)
+                    {
+                        if (Model.IsApproved == "Y")
+                        {
+                            @Html.CheckBox("Approved", new { onchange = "ChkMethodIsApproved($(this))", @checked = "checked", @class = "form-control", style = "width:42%", })
+                        }
+                        else
+                        {
+                            @Html.CheckBox("Approved", new { onchange = "ChkMethodIsApproved($(this))", @class = "form-control", style = "width:42%", })
+                        }
+                    }
+                    else
+                    {
+                        @Html.CheckBox("Approved", new { onchange = "ChkMethodIsApproved($(this))", @class = "form-control", style = "width:42%", })
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <button type="submit" class="mb-2 mr-2 btn btn-primary btn-sm">
+                <i class="fa fa-dot-circle-o"></i> Submit
+            </button>
+
+            <button type="button" class="mb-2 mr-2 btn btn-primary btn-sm" onclick="goBack('');">
+                <i class="fa fa-dot-circle-o"></i> Back
+            </button>
+        </div>
+    </form>
+</div>
+<script src="~/Content/vendor/jquery.validate.min.js"></script>
+<script type="text/javascript">
+    $('#frmCompanyMst').validate({
+        submitHandler: function (form) {            
+            $.ajax({
+                url: '@Url.Action("CompanyMst", "CompanyMst", new { q = Request.QueryString["q"].ToString() })',
+                type: "POST",
+                data: $(form).serialize(),
+                success: function (response) {
+                    if (response.success === true) {
+                        goBack(response.response);
+                    }
+                    else {
+                        $('#lblMessage').text(response.response);
+                        $('#divMessage').show();
+                    }
+                }
+            });
+        }
+    });
+
+    function goBack(message) {
+        var url = '@Url.Action("CompanyMstIndex", "CompanyMst", new { q = Request.QueryString["q"].ToString() })&message=' + message;
+        window.location = url;
+    }
+
+    function ChkMethodIsActive(checkboxInput) {
+        if (checkboxInput.is(":checked")) {
+            $("#hdnActive").val("Y")
+        }
+        else {
+            $("#hdnActive").val("N")
+        }
+    }
+
+    function ChkMethodIsApproved(checkboxInput) {
+        if (checkboxInput.is(":checked")) {
+            $("#hdnApproved").val("Y")
+        }
+        else {
+            $("#hdnApproved").val("N")
+        }
+    }
+</script>

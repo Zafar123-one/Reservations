@@ -1,0 +1,351 @@
+﻿@model Reservations.Models.SMSA_HotelMst_ST
+@{
+    ViewBag.Title = "HotelMaster(s)";
+    Layout = "../../../../Views/_Shared/_Layout.cshtml";
+}
+
+<div class="app-page-title">
+    <div class="page-title-wrapper">
+        <div class="page-title-heading">
+            <div class="page-title-icon">
+                <i class="pe-7s-drawer icon-gradient bg-happy-itmeo">
+                </i>
+            </div>
+            <div>
+                Hotel Master(s)
+                <div class="page-title-subheading">
+                    The form is used to define the Hotel Master.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="main-card mb-3 card">
+    <form class="form-horizontal" role="form" id="frmHotelMst">
+        <div class="card-body">
+            <hr />
+            <div class="box-content alerts">
+                <div class="alert alert-danger" id="diverrorMessage" style="display:none;">
+                    <button type="button" class="close" onclick="closeDiv();" data-dismiss="alert">×</button>
+                    <label id="lblerrorMessage"></label>
+                </div>
+                <div class="alert alert-success" id="divMessage" style="display:none;">
+                    <button type="button" class="close" onclick="closeDiv();" data-dismiss="alert">×</button>
+                    <label id="lblMessage"></label>
+                </div>
+            </div>
+
+            @Html.HiddenFor(model => model.HotelId)
+
+        <fieldset>
+            @*<legend>Hotel Information</legend>*@
+            <div class="row form-group">
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">Organization</label>
+                </div>
+                <div class="col-4">
+                    @Html.DropDownList("OrgID", null, "---- Select Organization  ----",
+                    htmlAttributes: new { id = "ddl_organization", @class = "form-control", @data_rel = "chosen", style = "width:79%", maxlength = "50", @onchange = "GetddlCompany(this.value)" })
+                </div>
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label float-right">Company</label>
+                </div>
+                <div class="col-4">
+                    @Html.DropDownList("CompanyId", null, "---- Select Company ----",
+                    htmlAttributes: new { id = "ddl_CompanyId", @class = "form-control", @data_rel = "chosen", style = "width:79%", maxlength = "50", @disabled = "disabled" })
+                    @*@onchange = "GetddlHotel(this.value)"*@
+                </div> 
+                <div class="col-2"></div>
+            </div>
+
+            <div class="row form-group">
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">Title</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.Title, new { id = "tbx_Title", @class = "form-control", style = "width:79%", placeholder = "Title" })
+                </div>
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label float-right">Hotel</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.HotelName, new { id = "tbx_HotelName", @class = "form-control", style = "width:79%", placeholder = "Hotel Name" })
+                </div>
+            </div>
+
+            <div class="row form-group">
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">Category</label>
+                </div>
+                <div class="col-4">
+                    @Html.DropDownList("HCategoryId", null, "---- Select Category ----",
+                    htmlAttributes: new { id = "ddl_HCategoryId", @class = "form-control", @data_rel = "chosen", style = "width:79%", maxlength = "50" })
+                </div>
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label float-right">Floor</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.TotalFloor, new { id = "tbx_TotalFloor", @class = "form-control", style = "width:79%", placeholder = "Total Floor" })
+                </div>
+                <div class="col-2"></div>
+            </div>
+
+            <div class="row form-group">
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">Room</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.TotalRoom, new { id = "tbx_TotalRoom", @class = "form-control", style = "width:79%", placeholder = "Total Room" })
+                </div>
+            </div>
+
+        </fieldset>
+
+        <fieldset>
+            @*<legend>Customer Information</legend>*@
+            <div class="row form-group">
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">Contact</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.ContactPerson, new { id = "tbx_Contact", @class = "form-control", style = "width:79%", placeholder = "Contact Person" })
+                </div>
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label float-right">Country</label>
+                </div>
+                <div class="col-4">
+                    @Html.DropDownList("CountryID", null, "---- Select Country ----",
+                    htmlAttributes: new { id = "ddl_CountryID", @class = "form-control", @data_rel = "chosen", style = "width:79%", maxlength = "50", @onchange = "GetddlCity(this.value)" })
+                </div>
+                <div class="col-2"></div>
+            </div>
+
+            <div class="row form-group">
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">City</label>
+                </div>
+                <div class="col-4">
+                    @Html.DropDownList("CityID", null, "---- Select City ----",
+                    htmlAttributes: new { id = "ddl_CityID", @class = "form-control", @data_rel = "chosen", style = "width:79%", maxlength = "50", @disabled = "disabled" })
+                </div>
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label float-right">Phone</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.PhoneNo, new { id = "tbx_Phone", @class = "form-control", style = "width:79%", placeholder = "Phone No" })
+                </div>
+                <div class="col-2"></div>
+            </div>
+
+            <div class="row form-group">
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">Mobile</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.MobileNo, new { id = "tbx_Mobile", @class = "form-control", style = "width:79%", placeholder = "Mobile No" })
+                </div>
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label float-right">Email</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextAreaFor(model => model.Email, new { id = "tbx_Email", @class = "form-control", style = "width:79%", placeholder = "Email" })
+                </div>
+                <div class="col-2"></div>
+            </div>
+
+            <div class="row form-group">
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">Address</label>
+                </div>
+                <div class="col-8">
+                    @Html.TextAreaFor(model => model.Address, new { id = "tbx_Address", @class = "form-control", style = "width:100%", placeholder = "Address" })
+                </div>
+                <div class="col-2"></div>
+            </div>
+        </fieldset>                      
+
+            <div class="mb-3 card">
+                <div class="card-header">
+                    <ul class="nav nav-justified">
+                        <li class="nav-item">
+                            <a href="#tab-1" rel="nofollow" data-toggle="tab" class="nav-link show active">Hotel Banks</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="#tab-2" rel="nofollow" data-toggle="tab" class="nav-link show">Hotel Meal</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="#tab-3" rel="nofollow" data-toggle="tab" class="nav-link show">Hotel Rooms</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card-body">
+                    <div class="tab-content">
+                        <div id="tab-1" class="tab-pane show active" role="tabpanel">
+                            @Html.Partial("_hotelBank")
+                        </div>
+
+                        <div id="tab-2" class="tab-pane show" role="tabpanel">
+                            @Html.Partial("_hotelMeal")
+                        </div>
+
+                        <div id="tab-3" class="tab-pane show" role="tabpanel">
+                            @Html.Partial("_hotelRoom")
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer">
+            <button type="submit" class="mb-2 mr-2 btn btn-primary btn-sm">
+                <i class="fa fa-dot-circle-o"></i> Submit
+            </button>
+
+            <button type="button" class="mb-2 mr-2 btn btn-primary btn-sm" onclick="goBack('');">
+                <i class="fa fa-dot-circle-o"></i> Back
+            </button>
+        </div>
+
+    </form>
+</div>
+<script src="~/Content/vendor/jquery.validate.min.js"></script>
+<script type="text/javascript">
+    $('#frmHotelMst').validate({
+        submitHandler: function (form) {
+            $.ajax({
+                url: '@Url.Action("HotelMst", "HotelMst", new { q = Request.QueryString["q"].ToString() })',
+                type: "POST",
+                data: $(form).serialize(),
+                success: function (response) {
+                    if (response.success === true) {
+                        goBack(response.response);
+                    }
+                    else {
+                        $('#lblMessage').text(response.response);
+                        $('#divMessage').show();
+                    }
+                }
+            });
+        }
+    });
+
+    function goBack(message) {
+        var url = '@Url.Action("HotelMstIndex", "HotelMst", new { q = Request.QueryString["q"].ToString() })&message=' + message;
+        window.location = url;
+    }
+
+    function AddRowBanks() {
+        $.ajax({
+            url: '@Url.Action("AddHotelBanks", "HotelMst")',
+            type: "POST",
+            data: $('form').serialize(),
+            success: function (data) {
+                $('#tab-1').html(data);
+            }
+        });
+    }
+
+    function GetddlCompany(codeval) {
+        let cval = codeval;
+        //console.log(cval);
+        if (cval == null || cval == "") {
+            $("#ddl_CompanyId").attr('disabled', true);
+            $("#ddl_CompanyId").empty();
+        }
+
+        jQuery.ajax({
+            url: '@Url.Action("GetddlCompanyMst", "MealType", new {q = Request.QueryString["q"]})',
+            type: "POST",
+            data: { code: codeval },
+            success: function(response) {
+                if (response.success === true) {
+                    $("#ddl_CompanyId").attr('disabled', false);
+                    $("#ddl_CompanyId").empty();
+                    var data = response.data;
+                    //console.log(data);
+                    var options = '';
+                    options += '<option value="">---- Select Company ----</option>';
+                    for (var i = 0; i < data.length; i++) {
+                        options += '<option value="' + data[i].CompanyID + '">' + data[i].CompanyName + '</option>';
+                    }
+                    $("#ddl_CompanyId").html(options);
+                } else if (response.success === false) {
+                    $('#lblerrorMessage').html(response.response);
+                    $('#diverrorMessage').show();
+                }
+            }
+        });
+    }
+
+    function GetddlCity(codeval) {
+        let cval = codeval;
+        //console.log(cval);
+        if (cval == null || cval == "") {
+            $("#ddl_CityID").attr('disabled', true);
+            $("#ddl_CityID").empty();
+        }
+
+        jQuery.ajax({
+            url: '@Url.Action("GetddlCityMst", "HotelMst", new {q = Request.QueryString["q"]})',
+            type: "POST",
+            data: { code: codeval },
+            success: function(response) {
+                if (response.success === true) {
+                    $("#ddl_CityID").attr('disabled', false);
+                    $("#ddl_CityID").empty();
+                    var data = response.data;
+                    //console.log(data);
+                    var options = '';
+                    options += '<option value="">---- Select City ----</option>';
+                    for (var i = 0; i < data.length; i++) {
+                        options += '<option value="' + data[i].CityID + '">' + data[i].CityName + '</option>';
+                    }
+                    $("#ddl_CityID").html(options);
+                } else if (response.success === false) {
+                    $('#lblerrorMessage').html(response.response);
+                    $('#diverrorMessage').show();
+                }
+            }
+        });
+    }
+
+    function AddRowMeal() {
+        $.ajax({
+            url: '@Url.Action("AddHotelMeal", "HotelMst")',
+            type: "POST",
+            data: $('form').serialize(),
+            success: function (data) {
+                $('#tab-2').html(data);
+            }
+        });
+    }
+
+    function AddRowRooms() {
+        $.ajax({
+            url: '@Url.Action("AddHotelRooms", "HotelMst")',
+            type: "POST",
+            data: $('form').serialize(),
+            success: function (data) {
+                $('#tab-3').html(data);
+            }
+        });
+    }
+
+    // Change tab class and display content
+    $('.tabs-nav a').on('click', function (event) {
+        event.preventDefault();
+
+        $('.tab-active').removeClass('tab-active');
+        $(this).parent().addClass('tab-active');
+        $('.tabs-stage div').hide();
+        $($(this).attr('href')).show();
+    });
+
+    $('.tabs-nav a:first').trigger('click'); // Default
+
+</script>
+

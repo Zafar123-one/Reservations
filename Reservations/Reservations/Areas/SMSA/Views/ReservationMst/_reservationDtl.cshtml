@@ -1,0 +1,393 @@
+﻿@model  Reservations.Models.SMSA_ReservationMst_TR
+
+<script src="~/Content/assets/scripts/main.js"></script>
+<script src="~/Scripts/jquery-3.3.1.min.js"></script>
+<script>
+
+    function calculateNights(index) {
+        var checkIn = document.getElementById("tbx_CheckIn" + index).value;
+        var checkOut = document.getElementById("tbx_CheckOut" + index).value;
+
+        if (checkIn && checkOut) {
+            var checkInDate = new Date(checkIn);
+            var checkOutDate = new Date(checkOut);
+
+            if (!isNaN(checkInDate) && !isNaN(checkOutDate) && checkOutDate >= checkInDate) {
+                var timeDiff = checkOutDate - checkInDate;
+                var nights = Math.ceil(timeDiff / (1000 * 3600 * 24));
+                document.getElementById("tbx_TotalNights" + index).value = nights;
+            } else {
+                document.getElementById("tbx_TotalNights" + index).value = "";
+            }
+        }
+    }
+
+    $(document).ready(function () {
+        var i = 0;
+        var a = $('#hdnresdtl' + i).val();
+        while (i < 500) {
+            if ($('#ddl_Source' + i).val() == 'A') {
+                $('#ddl_Allotment' + i).show();
+                $('#ddl_Hotel' + i).hide();
+            }
+            else if ($('#ddl_Source' + i).val() == 'D') {
+                $('#ddl_Hotel' + i).show();
+                $('#ddl_Allotment' + i).hide();
+            }
+            else {
+                $('#ddl_Allotment' + i).hide();
+                $('#ddl_Hotel' + i).hide();
+            }
+            i++;
+        }
+
+    });
+
+    function VisibleHide(name, i) {
+        if ($('#' + name + i).val() == 'A') {
+            $('#ddl_Allotment' + i).show();
+            $('#ddl_Hotel' + i).hide();
+            $("#ddl_Hotel" + i).prop('selectedIndex', 0);
+        }
+        else if ($('#' + name + i).val() == 'D') {
+            $('#ddl_Hotel' + i).show();
+            $('#ddl_Allotment' + i).hide();
+            $("#ddl_Allotment" + i).prop('selectedIndex', 0);
+        }
+        else {
+            $("#ddl_Allotment" + i).prop('selectedIndex', 0);
+            $('#ddl_Allotment' + i).hide();
+            $("#ddl_Hotel" + i).prop('selectedIndex', 0);
+            $('#ddl_Hotel' + i).hide();
+        }
+    }
+
+    function ValidationFromTo(i) {
+        var StartDate = $("#tbx_CheckIn" + i).val();
+        var EndDate = $("#tbx_CheckOut" + i).val();
+
+        var eDate = new Date(EndDate);
+        var sDate = new Date(StartDate);
+
+        if (StartDate != '' && StartDate != '' && sDate > eDate) {
+
+            $("#tbx_CheckIn" + i).val('');
+            $("#tbx_CheckOut" + i).val('');
+            $("#tbx_TotalNights" + i).val('');
+            $("#tbx_RatePerNight" + i).val('');
+            $("#tbx_TotalAmount" + i).val('');
+            $("#ddl_MealType" + i).prop('selectedIndex', 0);
+            $("#tbx_TotalMeal" + i).val('');
+            $("#tbx_NetAmount" + i).val('');
+            alert("Please ensure that the End Date is greater than or equal to the Start Date.");
+            return false;
+        }
+        else {
+            if (sDate <= eDate) {
+                var days = (eDate - sDate) / (1000 * 60 * 60 * 24);
+                var date = $("#tbx_TotalNights" + i).val(Math.round(days + 1));
+            }
+        }
+    }
+    
+        function ValidateAmount(i) {
+        var totalnight = parseFloat($('#tbx_TotalNights' + i).val()) || 0;
+        var ratepernight = parseFloat($('#tbx_RatePerNight' + i).val()) || 0;
+        var totalrooms = parseFloat($('#tbx_TotalRooms' + i).val()) || 0;
+
+        if (totalnight > 0 && ratepernight > 0 && totalrooms > 0) {
+            var result = totalnight * ratepernight * totalrooms;
+        $('#tbx_TotalAmount' + i).val(result.toFixed(2));
+        } else {
+            $('#tbx_TotalAmount' + i).val('');
+        }
+    }
+
+
+    //function ValidateAmount(i) {
+
+    //    var totalnight = $('#tbx_TotalNights' + i).val();
+    //    var ratepernight = $('#tbx_RatePerNight' + i).val();
+
+
+    //    if (totalnight != '' && ratepernight != '') {
+    //        var result = totalnight * ratepernight;
+    //        var rate = $("#tbx_TotalAmount" + i).val(result);
+
+    //    }
+    //    else {
+    //        return false;
+    //    }
+    //}
+    
+    function ValidateRoomType(i) {
+        var roomType = $("#ddl_RoomType" + i).val();
+        $.ajax({
+            type: 'Get',
+            url: '@Url.Action("GetMaxPersonMst", "ReservationMst")',
+            dataType: 'json',
+            data: { Code: roomType },
+            success: function (mems) {
+
+                var totalrooms = null;
+                var maxperson = null;
+
+                totalrooms = parseInt($('#tbx_Rooms' + i).val());
+                maxperson = parseInt(mems.MaxPerson);
+
+                console.log(totalrooms);
+                console.log(maxperson);
+                
+                if (totalrooms != null && maxperson != null) {
+                    var result = totalrooms + maxperson;
+                    var rate = $("#tbx_Adult" + i).val(result);
+
+                }
+                else {
+                    return false;
+                }
+
+            },
+
+        });
+        return false;
+    }
+
+    function ValidateMealType(i) {
+        var mealType = $("#ddl_MealType" + i).val();
+        $.ajax({
+            type: 'Get',
+            url: '@Url.Action("GetMealAmountMst", "ReservationMst")',
+            dataType: 'json',
+            data: { Code: mealType },
+            success: function (mems) {
+
+                var mealcount = null;
+                var mealrate = null;
+
+                mealcount = parseInt($('#tbx_MealCount' + i).val());
+                mealrate = parseInt(mems.MealAmount);
+
+                console.log(mealcount);
+                console.log(mealrate);
+
+                if (mealcount != null && mealrate != null) {
+                    var result = mealrate * mealcount;
+                    var rate = $("#tbx_TotalMeal" + i).val(result);
+
+                }
+                else {
+                    return false;
+                }
+
+            },
+
+        });
+        return false;
+    }
+
+
+    function ValidateNetAmount(i) {
+
+        var totalAmount = parseInt($('#tbx_TotalAmount' + i).val());
+        var totalMeal = parseInt($('#tbx_TotalMeal' + i).val());
+        var total = totalAmount + totalMeal;
+
+        var discount = parseInt($('#tbx_Discount' + i).val()) / 100;
+        var disresult = total - (total * discount);
+
+        var commission = parseInt($('#tbx_Commission' + i).val()) / 100;
+        var comresult = disresult - (disresult * commission);
+
+        var result = $("#tbx_NetAmount" + i).val(comresult);
+
+        var calresult = $("#tbx_TotalAmount").val();
+
+        var caltotals = parseFloat(parseFloat(comresult) + parseFloat(calresult)).toFixed(2);
+
+        var result1 = $("#tbx_TotalAmount").val(caltotals);
+
+    }
+
+
+
+</script>
+
+<table id="tbhotelAllotment" class="table table-hover table-striped table-bordered dataTable dtr-inline" role="grid" style="width:250% !important;">
+    <thead style="background-color: #1289ce;color: white;" class="white">
+        <tr>
+            <th style="width:7%">Source</th>
+            <th style="width:7%">City</th>
+            <th style="width:7%">Hotel</th>
+            <th style="width:7%">Hotel View</th>
+            <th style="width:7%">Room Type</th>
+            <th style="width:5%">Check In</th>
+            <th style="width:5%">Check Out</th>
+            <th style="width:4%">Total Nights</th>
+            <th style="width:5%">Rate Per Night</th>
+            <th style="width:4%">Total Rooms</th>
+            <th style="width:4%">Adult</th>
+            <th style="width:5%">Total Amount</th>
+            <th style="width:7%">Meal Type</th>
+            <th style="width:4%">Meal Count</th>
+            <th style="width:5%">Total Meal</th>
+            <th style="width:4%">Discount</th>
+            <th style="width:4%">Commission</th>
+            <th style="width:5%">Net Amount</th>
+            <th style="width:5%; text-align: center;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.ReservationDtl != null)
+        {
+            for (int i = 0; i < Model.ReservationDtl.Count(); i++)
+            {
+                <tr>
+                    @Html.HiddenFor(model => Model.ReservationDtl[i].ResDtlId, new { id = "hdnresdtl" + i })
+                    @Html.HiddenFor(model => Model.ReservationDtl[i].ResId)
+
+                    <td>
+                        @Html.DropDownListFor(model => Model.ReservationDtl[i].Source, new SelectList(ViewBag.Source, "Value", "Text", Model.ReservationDtl[i].Source), new { id = "ddl_Source" + i, @class = "form-control", style = "width: 98%", onchange = "VisibleHide('ddl_Source', " + i + ")" })
+                    </td>
+                    <td>
+                        @Html.DropDownListFor(model => Model.ReservationDtl[i].CityId, new SelectList(ViewBag.CityId, "CityId", "CityName", Model.ReservationDtl[i].CityId), "-----Select-----", new { @class = "form-control", style = "width: 98%" })
+                    </td>
+                    <td>
+                        @if (Model.ReservationDtl[i].Source == "D" && Model.ReservationDtl[i].HotelId != null)
+                        {
+                            @Html.DropDownListFor(model => Model.ReservationDtl[i].AllotmentId, new SelectList(ViewBag.AllotmentId, "AllotmentId", "HotelName", Model.ReservationDtl[i].AllotmentId), "-----Select-----", new { id = "ddl_Allotment" + i, @class = "form-control", style = "width: 98%", })
+                            @Html.DropDownListFor(model => Model.ReservationDtl[i].HotelId, new SelectList(ViewBag.HotelId, "HotelId", "HotelName", Model.ReservationDtl[i].HotelId), new { id = "ddl_Hotel" + i, @class = "form-control", style = "width: 98%", })
+                        }
+                        else if (Model.ReservationDtl[i].Source == "A" && Model.ReservationDtl[i].HotelId != null)
+                        {
+                            @Html.DropDownListFor(model => Model.ReservationDtl[i].AllotmentId, new SelectList(ViewBag.AllotmentId, "AllotmentId", "HotelName", Model.ReservationDtl[i].AllotmentId), new { id = "ddl_Allotment" + i, @class = "form-control", style = "width: 98%;", })
+                            @Html.DropDownListFor(model => Model.ReservationDtl[i].HotelId, new SelectList(ViewBag.HotelId, "HotelId", "HotelName", Model.ReservationDtl[i].HotelId), "-----Select-----", new { id = "ddl_Hotel" + i, @class = "form-control", style = "width: 98%", })
+                        }
+                        else
+                        {
+                            @Html.DropDownListFor(model => Model.ReservationDtl[i].AllotmentId, new SelectList(ViewBag.AllotmentId, "AllotmentId", "HotelName", Model.ReservationDtl[i].AllotmentId), "-----Select-----", new { id = "ddl_Allotment" + i, @class = "form-control", style = "width: 98%", })
+                            @Html.DropDownListFor(model => Model.ReservationDtl[i].HotelId, new SelectList(ViewBag.HotelId, "HotelId", "HotelName", Model.ReservationDtl[i].HotelId), "-----Select-----", new { id = "ddl_Hotel" + i, @class = "form-control", style = "width: 98%", })
+                        }
+                    </td>
+                    <td>
+                        @Html.DropDownListFor(model => Model.ReservationDtl[i].HViewId, new SelectList(ViewBag.HViewId, "HViewId", "Description", Model.ReservationDtl[i].HViewId), "-----Select-----", new { @class = "form-control", style = "width: 98%" })
+                    </td>
+                    <td>
+                        @Html.DropDownListFor(model => Model.ReservationDtl[i].RoomTypeId, new SelectList(ViewBag.RoomTypeId, "RoomTypeId", "Description", Model.ReservationDtl[i].RoomTypeId), "-----Select-----", new { id = "ddl_RoomType" + i, @class = "form-control", style = "width: 98%", })
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(model => model.ReservationDtl[i].CheckIn, new
+                        {
+                            id = "tbx_CheckIn" + i,
+                            @class = "form-control datepicker",
+                            data_toggle = "datepicker",
+                            style = "width:100%",
+                            placeholder = "MM/DD/YYYY",
+                            onchange = "calculateNights(" + i + ")"
+                        })
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(model => model.ReservationDtl[i].CheckOut, new
+                        {
+                            id = "tbx_CheckOut" + i,
+                            @class = "form-control datepicker",
+                            data_toggle = "datepicker",
+                            style = "width:100%",
+                            placeholder = "MM/DD/YYYY",
+                            onchange = "calculateNights(" + i + ")"
+                        })
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(model => model.ReservationDtl[i].TotalNights, new
+                        {
+                            id = "tbx_TotalNights" + i,
+                            @class = "form-control",
+                            style = "width:100%",
+                            maxlength = "30",
+                            type = "text",
+                            placeholder = "Total Nights",
+                            @readonly = "readonly"
+                        })
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(model => model.ReservationDtl[i].RatePerNight, new { id = "tbx_RatePerNight" + i, @class = "form-control", style = "width:100%", maxlength = "30%", type = "text", placeholder = "Rate Per Night", onchange = "ValidateAmount(" + i + ")" })
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(model => model.ReservationDtl[i].Rooms, new
+                        {
+                           id = "tbx_TotalRooms" + i,
+                           @class = "form-control",
+                           style = "width:100%",
+                           type = "number",
+                           placeholder = "Total Rooms",
+                           onchange = "ValidateAmount(" + i + ")"
+                       })
+                        </td>
+                    <td>
+                        @Html.TextBoxFor(model => model.ReservationDtl[i].Adult, new { id = "tbx_Adult" + i, @class = "form-control", style = "width:100%", maxlength = "30%", type = "text", placeholder = "Adult", @readonly = "readonly" })
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(model => model.ReservationDtl[i].TotalAmount, new
+                        {
+                            id = "tbx_TotalAmount" + i,
+                            @class = "form-control",
+                            style = "width:100%",
+                            type = "text",
+                            placeholder = "Total Amount",
+                            @readonly = "readonly"
+                        })
+                     </td>
+                    <td>
+                        @Html.DropDownListFor(model => Model.ReservationDtl[i].MealTypeId, new SelectList(ViewBag.MealTypeId, "MealTypeId", "Description", Model.ReservationDtl[i].MealTypeId), "-----Select-----", new { id = "ddl_MealType" + i, @class = "form-control", style = "width: 98%" })
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(model => model.ReservationDtl[i].MealCount, new { id = "tbx_MealCount" + i, @class = "form-control", style = "width:100%", maxlength = "30%", type = "text", placeholder = "Meal Count", onchange = "ValidateMealType(" + i + ")" })
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(model => model.ReservationDtl[i].TotalMeal, new { id = "tbx_TotalMeal" + i, @class = "form-control", style = "width:100%", maxlength = "30%", type = "text", placeholder = "Total Meal", @readonly = "readonly" })
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(model => model.ReservationDtl[i].Discount, new { id = "tbx_Discount" + i, @class = "form-control", style = "width:100%", maxlength = "30%", type = "text", placeholder = "Discount" })
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(model => model.ReservationDtl[i].Commission, new { id = "tbx_Commission" + i, @class = "form-control", style = "width:100%", maxlength = "30%", type = "text", placeholder = "Commission", onchange = "ValidateNetAmount(" + i + ")" })
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(model => model.ReservationDtl[i].NetAmount, new { id = "tbx_NetAmount" + i, @class = "form-control", style = "width:100%", maxlength = "30%", type = "text", placeholder = "Net Amount", @readonly = "readonly" })
+                    </td>
+
+                    <td class="center" style="text-align: center;">
+
+                        <button class="p-0 mr-3 btn btn-link" data-toggle="tooltip" type="button" data-placement="top" title="Add" onclick="AddRowReservation()">
+                            <i class="icon text-primary ion-android-add-circle"></i>
+                        </button>
+
+                        <button class="p-0 mr-3 btn btn-link" data-toggle="modal" type="button" data-target="#myModal" data-placement="top" title="Delete" onclick="DeleteRow(@Model.ReservationDtl[i].ResDtlId,@Model.ResId)">
+                            <i class="icon text-primary ion-android-delete"></i>
+                        </button>
+
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+<script>
+    function DeleteRow(codeval, id) {
+            $.ajax({
+                url: '@Url.Action("DeleteReservationDtl", "ReservationMst")', //+ codeval ,
+                type: 'Post',
+                data: { code: codeval, id: id },
+            success: function (data) {
+                alert(data.response);
+                var url = '@Url.Action("ReservationMst", "ReservationMst", new { q = Request.QueryString["q"].ToString() })&Code=' + id;
+                location.href = url;
+            },
+            error: function (data) {
+                console.log(data);
+            }
+        });
+    }
+</script>
+

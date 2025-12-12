@@ -1,0 +1,347 @@
+﻿@model Reservations.Models.SMSA_HotelAllotmentDtl_TR
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>..:: Hotel Management System ::..</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Charisma, a fully featured, responsive, HTML5, Bootstrap admin template." />
+    <meta name="author" content="Smart Innovation Technology" />
+</head>
+<body style="background:mintcream;">
+
+    <div class="ch-container">
+        <div class="ajaxLoader">
+            <img src="~/Theme/img/ajax-loaders/ajax-loader.gif" alt="" class="loaderimg" />
+            <h2 style="margin-top: 1.5%; left: 45%; position: relative;">Please Wait...</h2>
+        </div>
+        <div class="row">
+            <div class="box col-md-12">
+                <div class="box-content">
+                    <div class="box-content alerts">
+                        <div class="alert alert-danger" id="diverrorMessage" style="display: none;">
+                            <button type="button" class="close" onclick="closeDiv();" data-dismiss="alert">×</button>
+                            <label id="lblerrorMessage"></label>
+                        </div>
+                        <div class="alert alert-success" id="divMessage" style="display: none;">
+                            <button type="button" class="close" onclick="closeDiv();" data-dismiss="alert">×</button>
+                            <label id="lblMessage"></label>
+                        </div>
+                    </div>
+                    <form class="form-horizontal" role="form" id="frmAllotmentDtl">
+                        <div class="card-body">
+                            <hr />
+                            <div class="box-content alerts">
+                                <div class="alert alert-danger" id="diverrorMessage" style="display:none;">
+                                    <button type="button" class="close" onclick="closeDiv();" data-dismiss="alert">×</button>
+                                    <label id="lblerrorMessage"></label>
+                                </div>
+                                <div class="alert alert-success" id="divMessage" style="display:none;">
+                                    <button type="button" class="close" onclick="closeDiv();" data-dismiss="alert">×</button>
+                                    <label id="lblMessage"></label>
+                                </div>
+                            </div>
+
+                            @Html.HiddenFor(model => model.AllotmentDtlId)
+                            @Html.HiddenFor(model => model.AllotementId)
+
+                            <div class="row form-group">
+                                <div class="col-2"></div>
+                                <div class="col-1">
+                                    <label for="cc-payment" class="control-label">Title</label>
+                                </div>
+                                <div class="col-3">
+                                    @Html.TextBoxFor(model => model.Title, new { id = "tbx_Title", @class = "form-control", style = "width:79%", maxlength = "10%", type = "text", placeholder = "Title" })
+                                </div>
+                                <div class="col-1">
+                                    <label for="cc-payment" class="control-label">Room Type</label>
+                                </div>
+                                <div class="col-3">
+                                    @Html.DropDownList("RoomTypeId", null, "---- Select Room Type ----",
+                                    htmlAttributes: new { id = "ddl_RoomTypeId", @class = "form-control", @data_rel = "chosen", style = "width:79%", maxlength = "50" })
+                                </div>
+                            </div>
+
+                            <div class="row form-group">
+                                <div class="col-2"></div>
+                                <div class="col-1">
+                                    <label for="cc-payment" class="control-label">Total Rooms</label>
+                                </div>
+                                <div class="col-3">
+                                    @Html.TextBoxFor(model => model.TotalRooms, new { id = "tbx_TotalRooms", @class = "form-control", style = "width:79%", maxlength = "10%", type = "text", placeholder = "Total Rooms" })
+                                </div>
+                                <div class="col-1">
+                                    <label for="cc-payment" class="control-label">Consumed Rooms</label>
+                                </div>
+                                <div class="col-1">
+                                    @Html.TextBoxFor(model => model.ConsumedRooms, new { id = "tbx_ConsumedRooms", @class = "form-control", style = "width:79%", maxlength = "10%", type = "text", placeholder = "Consumed Rooms" })
+                                </div>
+                            </div>
+
+                            <div class="row form-group">
+                                <div class="col-2"></div>
+                                <div class="col-1">
+                                    <label for="cc-payment" class="control-label">Hotel View</label>
+                                </div>
+                                <div class="col-3">
+                                    @Html.DropDownList("HViewId", null, "---- Select Hotel View ----",
+                                    htmlAttributes: new { id = "ddl_HViewId", @class = "form-control", @data_rel = "chosen", style = "width:79%", maxlength = "50" })
+                                </div>
+                                <div class="col-1">
+                                    <label for="cc-payment" class="control-label">From Date</label>
+                                </div>
+                                <div class="col-1">
+                                    <div class="col-3">
+                                        @Html.TextBoxFor(model => model.EffFrom, new { id = "tbx_FromDate", @class = "form-control datepicker", style = "width:79%", placeholder = "MM/DD/YYY" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row form-group">
+                                <div class="col-2"></div>
+                                <div class="col-1">
+                                    <label for="cc-payment" class="control-label">To Date</label>
+                                </div>
+                                <div class="col-3">
+                                    @Html.TextBoxFor(model => model.EffTo, new { id = "tbx_ToDate", @class = "form-control datepicker", style = "width:79%", placeholder = "MM/DD/YYY" })
+                                </div>
+                                <div class="col-1">
+                                    <label for="cc-payment" class="control-label">Total Night</label>
+                                </div>
+                                <div class="col-3">
+                                    @Html.TextBoxFor(model => model.TotalNights, new { id = "tbx_TotalNights", @class = "form-control", style = "width:79%", maxlength = "10%", type = "text", placeholder = "Total Night" })
+                                </div>
+                            </div>
+
+                            <div class="row form-group">
+                                <div class="col-2"></div>
+                                <div class="col-1">
+                                    <label for="cc-payment" class="control-label">Rate Per Night</label>
+                                </div>
+                                <div class="col-3">
+                                    @Html.TextBoxFor(model => model.RatePerNight, new { id = "tbx_PerNight", @class = "form-control", style = "width:79%", maxlength = "10%", type = "text", placeholder = "Rate Per Night" })
+                                </div>
+                                <div class="col-1">
+                                    <label for="cc-payment" class="control-label">Total Amount</label>
+                                </div>
+                                <div class="col-3">
+                                    @Html.TextBoxFor(model => model.TotalAmount, new { id = "tbx_TotalAmount", @class = "form-control", style = "width:79%", maxlength = "15%", type = "text", placeholder = "Total Amount" })
+                                </div>
+                            </div>
+
+                            <div class="row form-group">
+                                <div class="col-2"></div>
+                                <div class="col-1">
+                                    <label for="cc-payment" class="control-label">Meal Type</label>
+                                </div>
+                                <div class="col-3">
+                                    @Html.DropDownList("MealTypeId", null, "---- Select Meal Type ----",
+                                    htmlAttributes: new { id = "ddl_MealTypeId", @class = "form-control", @data_rel = "chosen", style = "width:79%", maxlength = "50" })
+                                </div>
+                                <div class="col-1">
+                                    <label for="cc-payment" class="control-label">Meal Amount</label>
+                                </div>
+                                <div class="col-3">
+                                    @Html.TextBoxFor(model => model.MealAmount, new { id = "tbx_MealAmount", @class = "form-control", style = "width:79%", maxlength = "15%", type = "text", placeholder = "Meal Amount" })
+                                </div>
+                            </div>
+
+                            <div class="row form-group">
+                                <div class="col-2"></div>
+                                <div class="col-1">
+                                    <label for="cc-payment" class="control-label">Net Amount</label>
+                                </div>
+                                <div class="col-3">
+                                    @Html.TextBoxFor(model => model.NetTotal, new { id = "tbx_NetAmount", @class = "form-control", style = "width:79%", maxlength = "15%", type = "text", placeholder = "Net Amount" })
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="card-footer">
+                            <button class="mb-2 mr-2 btn btn-primary btn-sm">
+                                <i class="fa fa-dot-circle-o"></i> Submit
+                            </button>
+
+                            <button type="button" class="mb-2 mr-2 btn btn-primary btn-sm" onclick="goBack('');">
+                                <i class="fa fa-dot-circle-o"></i> Back
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+<link rel="stylesheet" href="http://code.jquery.com/ui/1.10.2/themes/smoothness/jquery-ui.css" />
+<script src="http://code.jquery.com/jquery-1.9.1.js"></script>
+<script src="http://code.jquery.com/ui/1.10.2/jquery-ui.js"></script>
+<link rel="stylesheet" href="/resources/demos/style.css" />
+
+<style>
+    .datepicker {
+    }
+
+    .ui-datepicker {
+        width: 200px;
+        height: 200px;
+        margin: 5px auto 0;
+        font: 12pt Arial, sans-serif;
+        /*-webkit-box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, .5);
+    -moz-box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, .5);*/
+    }
+
+        .ui-datepicker table {
+            width: 100%;
+        }
+
+    .ui-datepicker-header {
+        background: #3399ff;
+        color: #ffffff;
+        font-family: 'Times New Roman';
+        border-width: 1px 0 0 0;
+        border-style: solid;
+        border-color: #111;
+    }
+
+    .ui-datepicker-title {
+        text-align: center;
+        font-size: 15px;
+    }
+
+    .ui-datepicker-prev {
+        float: left;
+        cursor: pointer;
+        background-position: center -30px;
+    }
+
+    .ui-datepicker-next {
+        float: right;
+        cursor: pointer;
+        background-position: center 0px;
+    }
+
+    .ui-datepicker thead {
+        background-color: #f7f7f7;
+        /*border-bottom: 1px solid #bbb;*/
+    }
+
+    .ui-datepicker th {
+        background-color: #118ae1;
+        text-transform: uppercase;
+        font-size: 8pt;
+        color: white;
+        /*text-shadow: 1px 0px 0px #fff;*/
+        /*filter: dropshadow(color=#fff, offx=1, offy=0);*/
+    }
+
+    .ui-datepicker tbody td {
+        padding: 0;
+        /*border-right: 1px solid #808080;*/
+    }
+
+        .ui-datepicker tbody td:last-child {
+            border-right: 0px;
+        }
+
+    .ui-datepicker tbody tr {
+        border-bottom: 1px solid #bbb;
+    }
+
+        .ui-datepicker tbody tr:last-child {
+            border-bottom: 0px;
+        }
+
+    .ui-datepicker a {
+        text-decoration: none;
+    }
+
+    .ui-datepicker td span, .ui-datepicker td a {
+        display: inline-block;
+        /*font-weight: bold;*/
+        text-align: center;
+        width: 30px;
+        height: 30px;
+        line-height: 30px;
+        color: #ffffff;
+        /*text-shadow: 1px 1px 0px #fff;*/
+        /*filter: dropshadow(color=#fff, offx=1, offy=1);*/
+    }
+
+    .ui-datepicker-calendar .ui-state-default {
+        background: linear-gradient(#33adff, #FFFFFF);
+        color: #ffffff;
+        height: 40px;
+        width: 40px;
+    }
+
+    .ui-datepicker-calendar .ui-state-hover {
+        background: #33adff;
+        color: #FFFFFF;
+    }
+
+    .ui-datepicker-calendar .ui-state-active {
+        background: #33adff;
+        -webkit-box-shadow: inset 0px 0px 10px 0px rgba(0, 0, 0, .1);
+        -moz-box-shadow: inset 0px 0px 10px 0px rgba(0, 0, 0, .1);
+        box-shadow: inset 0px 0px 10px 0px rgba(0, 0, 0, .1);
+        color: #e0e0e0;
+        text-shadow: 0px 1px 0px #4d7a85;
+        border: 1px solid #55838f;
+        position: relative;
+        margin: -1px;
+    }
+
+    .ui-datepicker-unselectable .ui-state-default {
+        background: #D6E4BE;
+        color: #000;
+    }
+</style>
+
+<script>
+  $(function() {
+    $( ".datepicker" ).datepicker();
+  });
+</script>
+
+@*<script type="text/javascript">
+    function fancyitSurvery(assetCode,surveyCode) {
+        @*var url = '@Url.Action("AssetSurvey", "AssetsTr")?assetCode=' + assetCode + '&surveyCode=' + surveyCode;
+        var assetNo = assetCode;
+        var surveyNo = surveyCode;
+        console.log(assetNo, surveyNo);
+        if (assetNo > 0) {
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("AssetSurvey", "AssetsTr")?assetCode=' + assetNo + '&surveyCode=' + surveyNo,
+                contentType: "application/json; charset=utf-8",
+                datatype: "json",
+                success: function (data) {
+                    console.log(data);
+                    $('#myModalContent3').html(data);
+                    //debugger;//$('#myModal_').modal(options);
+                    $('#myModal3').modal('show');
+                },
+                error: function () {
+                    alert("Content load failed.");
+                }
+            });
+        }
+        else {
+            alert("Please Insert Code!");
+        }
+    }   
+
+    function DeleteRecord(ID) {
+        $('#delete').click(function () {
+            deleteSurvery(ID);
+        });
+    }
+</script>*@

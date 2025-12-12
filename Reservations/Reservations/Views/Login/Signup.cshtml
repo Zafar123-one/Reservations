@@ -1,0 +1,181 @@
+﻿@model Reservations.Models.Signup
+@{
+    Layout = null;
+}
+
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Content-Language" content="en">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>.:: Register - Hotel Booking & Reserveration ::. </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no" />
+    <meta name="description" content="ArchitectUI HTML Bootstrap 4 Dashboard Template">
+
+    <!-- Disable tap highlight on IE -->
+    <meta name="msapplication-tap-highlight" content="no">
+
+    <link href="~/Content/main.css" rel="stylesheet" />
+    <script src="~/Scripts/jquery-3.3.1.min.js"></script>
+</head>
+
+<body>
+    <div class="app-container app-theme-white body-tabs-shadow">
+        <div class="app-container">
+            <div class="h-100 bg-plum-plate bg-animation">
+                <div class="d-flex h-100 justify-content-center align-items-center">
+                    <div class="mx-auto app-login-box col-md-8">
+                        <div class="app-logo-inverse mx-auto mb-3" style="background-size: cover; /*height: 170px !important; width: 400px !important;*/"></div>
+                        <div class="modal-dialog w-100 mx-auto">
+                            <div class="modal-content">
+                                <div class="modal-body">
+                                    <h5 class="modal-title"></h5><h4 class="mt-2">
+                                        <div>Welcome,</div>
+                                        <span>It only takes a <span class="text-success">few seconds</span> to create your account</span>
+                                        <hr>
+                                        <div class="box-content alerts">
+                                            <div class="alert alert-danger" id="diverrorMessage" style="display:none;">
+                                                <button type="button" class="close" onclick="closeDiv();" data-dismiss="alert">×</button>
+                                                <label id="lblerrorMessage" style="float:left !important"></label>
+                                            </div>
+                                            <div class="alert alert-success" id="divMessage" style="display:none;">
+                                                <button type="button" class="close" onclick="closeDiv();" data-dismiss="alert">×</button>
+                                                <label id="lblMessage" style="float:left !important"></label>
+                                            </div>
+                                        </div>
+                                    </h4>
+
+                                    <div class="divider row"></div>
+                                    <form id="formLogin">
+                                        <div class="form-row">
+                                            <div class="col-md-12">
+                                                <div class="position-relative form-group">
+                                                    @Html.TextBoxFor(model => model.OrganizationName, new { id = "tbx_Organization", @class = "form-control", maxlength = "100", placeholder = "Organization", required = "required" })
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <div class="position-relative form-group">
+                                                    @Html.TextBoxFor(model => model.FirstName, new { id = "tbx_FirstName", @class = "form-control", maxlength = "50", placeholder = "First Name", required = "required" })
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <div class="position-relative form-group">
+                                                    @Html.TextBoxFor(model => model.LastName, new { id = "tbx_LastName", @class = "form-control", maxlength = "50", placeholder = "Last Name", required = "required" })
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <div class="position-relative form-group">
+                                                    @Html.TextBoxFor(model => model.UserName, new { id = "tbx_UserName", @class = "form-control", onBlur = "checkUser($(this).val());", maxlength = "100", placeholder = "Enter your Username", required = "required" })
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <div class="position-relative form-group">
+                                                    @Html.TextBoxFor(model => model.Email, new { id = "tbx_Email", @class = "form-control", maxlength = "100", placeholder = "Enter your email", required = "required" })
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <div class="position-relative form-group">
+                                                    <div class="radio-inline">
+                                                        @Html.RadioButtonFor(model => model.OrgType, "S", new { id = "rdSingle", @checked = "checked" }) Single Company
+                                                    </div>
+                                                    <div class="radio-inline">
+                                                        @Html.RadioButtonFor(model => model.OrgType, "M", new { id = "rdMultiple" }) Group of Companies
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                    <div class="mt-3 position-relative form-check">
+                                        <input name="check" id="exampleCheck" type="checkbox" class="form-check-input"><label for="exampleCheck" class="form-check-label">
+                                            Accept our <a href="javascript:void(0);">
+                                                Terms
+                                                and Conditions
+                                            </a>.
+                                        </label>
+                                    </div>
+                                    <div class="divider row"></div>
+                                    <h6 class="mb-0">Already have an account? <a href="../Login/Login" class="text-primary">Sign in</a> | <a href="../Login/ForgotPassword" class="text-primary">Recover Password</a></h6>
+                                </div>
+                                <div class="modal-footer d-block text-center">
+                                    <button class="btn-wide btn-pill btn-shadow btn-hover-shine btn btn-primary btn-lg" onclick="Register();">Create Account</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center text-white opacity-8 mt-3">Copyright © SIT Tek 2019</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+<script src="~/Content/assets/scripts/main.js"></script>
+<script src="~/Content/vendor/jquery.validate.min.js"></script>
+<script>
+    function Register() {
+        $.ajax({
+            url: '@Url.Action("Signup", "Login")',
+            type: "POST",
+            data: $('#formLogin').serialize(),
+            success: function (response) {
+                if (response.success == false) {
+                    $('#lblerrorMessage').html(response.response);
+                    $('#diverrorMessage').show();
+                }
+                else {
+                    $('#lblMessage').text(response.response);
+                    $('#divMessage').show();
+                    url = '@Url.Action("Successful", "Login")';//"/Login/Successful";
+                    //$(location).attr("href", url);
+
+                    window.location.href = url;
+                }
+            },
+            error: function (response) {
+                $('#lblerrorMessage').html(response.response);
+                $('#diverrorMessage').show();
+            }
+        });
+    }
+    function closeDiv() {
+        $('#lblerrorMessage').html('');
+        $('#diverrorMessage').hide();
+    }
+
+    function checkUser(userName) {
+        if (userName == '') {
+            return false;
+        }
+        $.ajax({
+            url: '@Url.Action("CheckUser", "Login")',//, new { x = 0 })' + '&y=Register',
+            type: "GET",
+            data: { sUserName: userName },
+            success: function (data) {
+                if (data == "True") {
+                    $('#lblMessage').text("User Available.");
+                    $('#divMessage').show();
+                    $('#diverrorMessage').hide();
+                    setTimeout(function () { reloadpage(); }, 2000);
+
+                }
+                else {
+                    $('#lblerrorMessage').text("Sorry!User not Available.");
+                    $('#diverrorMessage').show();
+                    $('#divMessage').hide();
+                    setTimeout(function () { reloadpage(); }, 2000);
+                    $('#tbx_UserName').focus();
+                }
+            }
+        });
+    }
+
+    function reloadpage() {
+        $('#divMessage').hide();
+        $('#diverrorMessage').hide();
+    }
+</script>

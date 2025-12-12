@@ -1,0 +1,235 @@
+﻿@model Reservations.Models.FNGL_HeadAccounts_ST
+@{
+    ViewBag.Title = "HeadAccounts(s)";
+    Layout = "../../../../Views/_Shared/_Layout.cshtml";
+}
+
+<div class="app-page-title">
+    <div class="page-title-wrapper">
+        <div class="page-title-heading">
+            <div class="page-title-icon">
+                <i class="pe-7s-drawer icon-gradient bg-happy-itmeo">
+                </i>
+            </div>
+            <div>
+                HeadAccounts(s)
+                <div class="page-title-subheading">
+                    The form is used to define the Accounts.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="main-card mb-3 card">
+    <form class="form-horizontal" role="form" id="frmHeadAccounts">
+        <div class="card-body">
+            <hr />
+            <div class="box-content alerts">
+                <div class="alert alert-danger" id="diverrorMessage" style="display:none;">
+                    <button type="button" class="close" onclick="closeDiv();" data-dismiss="alert">×</button>
+                    <label id="lblerrorMessage"></label>
+                </div>
+                <div class="alert alert-success" id="divMessage" style="display:none;">
+                    <button type="button" class="close" onclick="closeDiv();" data-dismiss="alert">×</button>
+                    <label id="lblMessage"></label>
+                </div>
+            </div>
+
+            @Html.HiddenFor(model => model.ChartOfAccountID)
+
+            <div class="row form-group">
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">Level First</label>
+                </div>
+                <div class="col-4">
+                    <div class="row">
+                        <div class="col-7">
+                            @Html.TextBoxFor(model => model.AccountLevelFirst,
+                                 new
+                                      {
+                                          id = "tbx_AccountLevelFirst",
+                              @class = "form-control",
+                                          style = "width:100%",
+                                          placeholder = "Account Level First"
+                                      })
+                        </div>
+                        <div class="col-1">
+                            <button id="openModalBtn" type="button" class="btn-shadow btn btn-primary btn-sm" data-toggle="modal"
+                                    data-target="#myModal" onclick="goHeadActLevel('1')">
+                                <span class="btn-icon-wrapper pr-2 opacity-7">
+                                    <i class="fa fa-plus fa-w-20"></i>
+                                </span>
+                            </button>
+                        </div>
+                        <div class="col-4"></div>
+                    </div>
+                </div>
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">Level Second</label>
+                </div>
+                <div class="col-4">
+                    <div class="row">
+                        <div class="col-7">
+                            @Html.TextBoxFor(model => model.AccountLevelFirst,
+                                 new
+                                      {
+                                          id = "tbx_AccountLevelFirst",
+                              @class = "form-control",
+                                          style = "width:100%",
+                                          placeholder = "Account Level First"
+                                      })
+                        </div>
+                        <div class="col-1">
+                            <button id="openModalBtn" type="button" class="btn-shadow btn btn-primary btn-sm" data-toggle="modal"
+                                    data-target="#myModal" onclick="goHeadActLevel('2')">
+                                <span class="btn-icon-wrapper pr-2 opacity-7">
+                                    <i class="fa fa-plus fa-w-20"></i>
+                                </span>
+                            </button>
+                        </div>
+                        <div class="col-4"></div>
+                    </div>
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="row form-group">
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">Code</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.AccountCode, new { id = "tbx_AccountCode", @class = "form-control", style = "width:79%", placeholder = "Account Code" })
+                </div>
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label float-right">Group</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.GroupAct, new { id = "tbx_GroupAct", @class = "form-control", style = "width:79%", placeholder = "Group Account" })
+                </div>
+                <div class="col-1"></div>
+            </div>
+            <div class="row form-group">
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">Name</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.AccountName, new { id = "tbx_AccountName", @class = "form-control", style = "width:79%", placeholder = "Account Name" })
+                </div>
+
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label float-right">Type</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.AccountType, new { id = "tbx_AccountType", @class = "form-control", style = "width:79%", placeholder = "Account Type" })
+                </div>
+                <div class="col-1"></div>
+            </div>
+            <div class="row form-group">
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">Level</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.AccountLevel, new { id = "tbx_AccountLevel", @class = "form-control", style = "width:79%", placeholder = "Account Level" })
+                </div>
+
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label float-right">Nature</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.AccountNature, new { id = "tbx_AccountNature", @class = "form-control", style = "width:79%", placeholder = "Account Nature" })
+                </div>
+                <div class="col-1"></div>
+            </div>
+            <div class="row form-group">
+                <div class="col-2">
+                    <label for="cc-payment" class="control-label float-right">Digit</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.ActLevelDigit, new { id = "tbx_ActLevelDigit", @class = "form-control", style = "width:79%", placeholder = "Account Level Digit" })
+                </div>
+                <div class="col-1"></div>
+                <div class="col-4">
+                    @*@Html.Partial("_HeadActLevel")*@
+                </div>
+            </div>
+        </div>
+
+        <!-- Button to trigger the modal -->
+        @*<button id="openModalBtn" type="button" class="btn-block" data-toggle="modal"
+            data-target="#myModal" onclick="onPopup()">Open Modal</button>*@
+
+        <!-- Modal HTML -->
+        <div class="container">
+            <div class="row">
+                <div id="myModal" class="modal fade" role="dialog" data-backdrop="false" data-url="">
+                    <div class="modal-dialog">
+                        <!-- Modal content-->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer">
+            <button type="submit" class="mb-2 mr-2 btn btn-primary btn-sm">
+                <i class="fa fa-dot-circle-o"></i> Submit
+            </button>
+
+            <button type="button" class="mb-2 mr-2 btn btn-primary btn-sm" onclick="goBack('');">
+                <i class="fa fa-dot-circle-o"></i> Back
+            </button>
+        </div>
+    </form>
+
+</div>
+<script src="~/Content/vendor/jquery.validate.min.js"></script>
+@*<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>*@
+
+<script type="text/javascript">
+
+
+    $('#frmHeadAccounts').validate({
+        submitHandler: function (form) {
+            alert('yes')
+            $.ajax({
+                url: '@Url.Action("HeadAccounts", "HeadAccounts", new { q = Request.QueryString["q"].ToString() })',
+                type: "POST",
+                data: $(form).serialize(),
+                success: function (response) {
+                    if (response.success === true) {
+                        goBack(response.response);
+                    }
+                    else {
+                        $('#lblMessage').text(response.response);
+                        $('#divMessage').show();
+                    }
+                }
+            });
+        }
+    });
+
+    function goBack(message) {
+        window.location = '/FNGL/HeadAccounts/HeadAccountsIndex?q=@Request.QueryString["q"].ToString()&message=' + message;
+    }
+
+    function goHeadActLevel(codeval) {
+        var url = '/FNGL/HeadAccounts/HeadAccountsLevel?q=@Request.QueryString["q"].ToString()&Code=' + codeval + '';
+        //window.location = url;
+        $('#myModal').attr('data-url', url);
+        $.get(url, function (data) {
+            $('#myModal').html(data);
+            $('#myModal').show();
+            $('.modal-backdrop').remove();
+        });
+    }
+
+    function onPopup() {
+        $('#myModal').show();
+        $('.modal-backdrop').remove();
+    }
+
+</script>
+
+
+

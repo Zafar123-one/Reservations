@@ -1,0 +1,140 @@
+﻿@model IList<Reservations.Models.SMSA_CompanyMst_ST>
+
+@{
+    ViewBag.Title = "Company(s)";
+    Layout = "../../../../Views/_Shared/_Layout.cshtml";
+}
+<script type="text/javascript">
+    function fancyitCompanyMst(codeval) {
+        var url = '@Url.Action("CompanyMst", "CompanyMst", new {q = Request.QueryString["q"].ToString()})&Code=' + codeval + '';
+        window.location = url;
+    }
+
+    function deleteCompanyMst(codeval) {
+        jQuery.ajax({
+            url: '@Url.Action("DeleteCompanyMst", "CompanyMst", new {q = Request.QueryString["q"]})',
+            type: "POST",
+            data: { code: codeval },
+            success: function(response) {
+                if (response.success === true) {
+                    @*var newUrl = '/SMSA/Organization/OrganizationIndex?q=@Request.QueryString["q"].ToString()&message=' + response.response;*@
+                    var newUrl = '@Url.Action("CompanyMstIndex", "CompanyMst", new {q = Request.QueryString["q"].ToString()})&message=' + response.response + '';
+                    window.location = newUrl;
+                } else if (response.success === false) {
+                    $('#lblerrorMessage').html(response.response);
+                    $('#diverrorMessage').show();
+
+                }
+
+            }
+        });
+    }
+
+    function DeleteRecord(ID) {
+        $('#delete').click(function() {
+            deleteCompanyMst(ID);
+        });
+    }
+</script>
+<link href="~/Content/assets/css/DataTable.css" rel="stylesheet" />
+@*<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/v/dt/dt-1.10.20/datatables.min.css" />*@
+<div class="app-page-title">
+    <div class="page-title-wrapper">
+        <div class="page-title-heading">
+            <div class="page-title-icon">
+                <i class="pe-7s-drawer icon-gradient bg-happy-itmeo">
+                </i>
+            </div>
+            <div>
+                Company(s)
+                <div class="page-title-subheading">
+                    The form is used to define the Company.
+                </div>
+            </div>
+        </div>
+        <div class="page-title-actions">
+            <div class="d-inline-block dropdown">
+                <button type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="btn-shadow btn btn-primary btn-sm" onclick="fancyitCompanyMst('0')">
+                    <span class="btn-icon-wrapper pr-2 opacity-7">
+                        <i class="fa fa-plus fa-w-20"></i>
+                    </span>
+                    Add Company
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="main-card mb-3 card">
+    <div class="card-body">
+        <div class="box-content alerts">
+            <div class="alert alert-danger" id="diverrorMessage" style="display: none;">
+                <button type="button" class="close" onclick="closeDiv();" data-dismiss="alert">×</button>
+                <label id="lblerrorMessage"></label>
+            </div>
+            <div class="alert alert-success" id="divMessage" style="display: none;">
+                <button type="button" class="close" onclick="closeDiv();" data-dismiss="alert">×</button>
+                <label id="lblMessage"></label>
+            </div>
+        </div>
+        <table id="tbRole" class="table table-hover table-striped table-bordered dataTable dtr-inline" role="grid">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Company Name</th>
+                    <th>Organization</th>
+                    <th>Contact Person</th>
+                    <th>User Name</th>
+                    <th>Mobile</th>
+                    <th>Email</th>
+                    <th class="text-right">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.ToList())
+                {
+                    <tr>
+                        <td>@item.CompanyID</td>
+                        <td>@item.CompanyName</td>
+                        <td>@item.Organization</td>
+                        <td>@item.ContactPerson</td>
+                        <td>@item.UserName</td>
+                        <td>@item.Mobile</td>
+                        <td>@item.Email</td>
+                        <td>
+                            <div class="table-data-feature">
+                                <button class="p-0 mr-3 btn btn-link" data-toggle="tooltip" data-placement="top" title="Edit" onclick="fancyitCompanyMst('@item.CompanyID')">
+                                    <span class="rounded-circle">
+                                        <span class="icon-wrapper-bg bg-primary"></span>
+                                        <i class="icon text-primary ion-edit"></i>
+                                    </span>
+                                </button>
+                                <button class="p-0 mr-3 btn btn-link" data-toggle="tooltip" data-target="#myModal" data-placement="top" title="Delete" onclick="DeleteRecord('@item.CompanyID')">
+                                    <i class="icon text-primary ion-android-delete"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        var msg = '@Request.QueryString["message"]';
+        @*var newUrl = '/SMSA/Organization/OrganizationIndex?q=@Request.QueryString["q"].ToString()';*@
+        var newUrl = '@Url.Action("CompanyMstIndex", "CompanyMst", new {q = Request.QueryString["q"].ToString()})';
+        if (msg != '' && msg != '0') {
+            $('#lblMessage').html(msg);
+            $('#divMessage').show();
+        }
+
+        window.history.pushState("", "CompanyMst", newUrl);
+    });
+</script>
+

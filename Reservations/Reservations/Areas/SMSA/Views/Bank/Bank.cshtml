@@ -1,0 +1,117 @@
+﻿@model Reservations.Models.SMSA_Bank_ST
+@{
+    ViewBag.Title = "Bank(s)";
+    Layout = "../../../../Views/_Shared/_Layout.cshtml";
+}
+
+<div class="app-page-title">
+    <div class="page-title-wrapper">
+        <div class="page-title-heading">
+            <div class="page-title-icon">
+                <i class="pe-7s-drawer icon-gradient bg-happy-itmeo">
+                </i>
+            </div>
+            <div>
+                Bank(s)
+                <div class="page-title-subheading">
+                    The form is used to define the Bank.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="main-card mb-3 card">
+    <form class="form-horizontal" role="form" id="frmBank">
+        <div class="card-body">
+            <hr />
+            <div class="box-content alerts">
+                <div class="alert alert-danger" id="diverrorMessage" style="display:none;">
+                    <button type="button" class="close" onclick="closeDiv();" data-dismiss="alert">×</button>
+                    <label id="lblerrorMessage"></label>
+                </div>
+                <div class="alert alert-success" id="divMessage" style="display:none;">
+                    <button type="button" class="close" onclick="closeDiv();" data-dismiss="alert">×</button>
+                    <label id="lblMessage"></label>
+                </div>
+            </div>
+
+            @Html.HiddenFor(model => model.BankId)
+
+            <div class="row form-group">
+                <div class="col-3"></div>
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label">Code</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.BankCode, new { id = "tbx_Title", @class = "form-control", style = "width:50%", placeholder = "BankCode" })
+                </div>
+                <div class="col-4">
+
+                </div>
+            </div>
+
+            <div class="row form-group">
+                <div class="col-3"></div>
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label">Name</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.BankName, new { id = "tbx_Rate", @class = "form-control", style = "width:95%", placeholder = "BankName" })
+
+                </div>
+                <div class="col-4">
+
+                </div>
+            </div>
+
+            <div class="row form-group">
+                <div class="col-3"></div>
+                <div class="col-1">
+                    <label for="cc-payment" class="control-label">Routing Code</label>
+                </div>
+                <div class="col-4">
+                    @Html.TextBoxFor(model => model.RoutingCode, new { id = "tbx_Rate", @class = "form-control", style = "width:95%", placeholder = "RoutingCode" })
+
+                </div>
+                <div class="col-4">
+
+                </div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <button type="submit" class="mb-2 mr-2 btn btn-primary btn-sm">
+                <i class="fa fa-dot-circle-o"></i> Submit
+            </button>
+
+            <button type="button" class="mb-2 mr-2 btn btn-primary btn-sm" onclick="goBack('');">
+                <i class="fa fa-dot-circle-o"></i> Back
+            </button>
+        </div>
+    </form>
+</div>
+<script src="~/Content/vendor/jquery.validate.min.js"></script>
+<script type="text/javascript">
+    $('#frmBank').validate({
+        submitHandler: function (form) {
+            $.ajax({
+                url: '@Url.Action("Bank", "Bank", new { q = Request.QueryString["q"].ToString() })',
+                type: "POST",
+                data: $(form).serialize(),
+                success: function (response) {
+                    if (response.success === true) {
+                        goBack(response.response);
+                    }
+                    else {
+                        $('#lblMessage').text(response.response);
+                        $('#divMessage').show();
+                    }
+                }
+            });
+        }
+    });
+
+    function goBack(message) {
+        window.location = '/SMSA/Bank/BankIndex?q=@Request.QueryString["q"].ToString()&message=' + message;
+    }
+</script>

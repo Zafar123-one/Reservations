@@ -1,0 +1,260 @@
+﻿@model IList<Reservations.Models.V_RESERVATIONS_TR>
+@{
+    ViewBag.Title = "Booking(s)";
+    Layout = "../../../../Views/_Shared/_Layout.cshtml";
+}
+
+@*<script src="~/Content/assets/scripts/main.js"></script>*@
+<script src="~/Scripts/jquery-3.3.1.min.js"></script>
+<script>
+
+    @*function ValidationFromTo(i) {
+        var StartDate = $("#tbx_EffFrom" + i).val();
+        var EndDate = $("#tbx_EffTo" + i).val();
+
+        var eDate = new Date(EndDate);
+        var sDate = new Date(StartDate);
+
+        if (StartDate != '' && StartDate != '' && sDate > eDate) {
+
+            $("#tbx_EffFrom" + i).val('');
+            $("#tbx_EffTo" + i).val('');
+            $("#tbx_totalNight" + i).val('');
+            $("#tbx_ratePerNight" + i).val('');
+            $("#tbx_totalAmount" + i).val('');
+            $("#ddl_mealType" + i).val('0');
+            $("#tbx_mealAmount" + i).val('');
+            $("#tbx_netTotal" + i).val('');
+            alert("Please ensure that the End Date is greater than or equal to the Start Date.");
+            return false;
+        }
+        else {
+            if (sDate <= eDate) {
+                var days = (eDate - sDate) / (1000 * 60 * 60 * 24);
+                var date = $("#tbx_totalNight" + i).val(Math.round(days + 1));
+            }
+        }
+    }*@
+
+    @*function ValidateAmount(i) {
+
+        var totalnight = $('#tbx_totalNight' + i).val();
+        var ratepernight = $('#tbx_ratePerNight' + i).val();
+
+        if (totalnight != '' && ratepernight != '') {
+            var result = totalnight * ratepernight;
+            var rate = $("#tbx_totalAmount" + i).val(result);
+
+        }
+        else {
+            return false;
+        }
+    }*@
+
+    @*function ValidateNetAmount(i) {
+
+        var mealamount = $('#tbx_mealAmount' + i).val();
+        var totalamount = $('#tbx_totalAmount' + i).val();
+
+        if (mealamount != '' && totalamount != '') {
+            var result = parseInt(totalamount) + parseInt(mealamount);
+            var rate = $("#tbx_netTotal" + i).val(result);
+
+        }
+        else {
+            return false;
+        }
+    }*@
+
+</script>
+
+<table id="tbhotelAllotment" class="table table-hover table-striped table-bordered dataTable dtr-inline" role="grid" style="width:150% !important;">
+    <thead style="background-color: #1289ce;color: white;" class="white">
+        <tr>
+            <th style="width:5%"></th>
+            <th style="width:10%">Title</th>
+            <th style="width:20%">Type</th>
+            <th style="width:20%">Date</th>
+            @*<th style="width:8%">Register #</th>
+            <th style="width:8%">Passport #</th>*@            
+            <th style="width:20%">Hotel</th>
+            <th style="width:20%">Name</th>
+            @*<th style="width:9%">Contact</th>
+            <th style="width:14%">Email</th>*@
+            <th style="width:5%; text-align: center;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null)
+        {
+            for (int i = 0; i < Model.Count(); i++)
+            {
+                int x = i;
+
+                <tr>
+                    @Html.HiddenFor(model => Model[i].ResId)
+                    @Html.HiddenFor(model => Model[i].ResDtlId)
+                    @Html.HiddenFor(model => Model[i].BookingId)
+                    @Html.HiddenFor(model => Model[i].BookingResId)
+
+                    <td>
+                        @Html.HiddenFor(model => Model[i].Active, new { Name = "hndActive", type = "hidden", id = "hnd_Active" + i, @class = "form-control", style = "width:44%" })
+                        @if (Model[i].ResType == "Tentative")
+                        {
+                            @Html.CheckBox("Active", ((Model[i].ResType == "Tentative") ? false : true), new { Name = "Active", type = "checkbox", id = "tbx_Active" + i, @class = "form-control", @disabled = "disabled", style = "width:44%;", onchange = "IsActiveChkbox('tbx_Active', " + i + ")" })
+                        }
+                        else
+                        {
+                            @Html.CheckBox("Active", ((Model[i].ResType == "Tentative") ? false : true), new { Name = "Active", type = "checkbox", id = "tbx_Active" + i, @class = "form-control", style = "width:44%;", onchange = "IsActiveChkbox('tbx_Active', " + i + ")" })
+                        }
+
+                    </td>
+
+                    <td>
+                        @Html.TextBoxFor(model => model[i].Sources, new { @class = "form-control", style = "width:100%", maxlength = "30%", type = "text", placeholder = "Source" })
+                    </td>
+
+                    <td>
+                        @Html.TextBoxFor(model => model[i].ResType, new { @class = "form-control", style = "width:100%", maxlength = "30%", type = "text", placeholder = "Source" })
+                    </td>
+
+                    <td>
+                        @Html.TextBoxFor(model => model[i].ResDate, "{0:MM/dd/yyyy}", new { @class = "form-control", style = "width:100%", maxlength = "30%", type = "text", placeholder = "Source" }) @*value = Model[i].ResDate.Value.ToString("dd.MM.yyyy")*@
+                    </td>
+
+                    @*<td>
+                        @Html.TextBoxFor(model => model[i].RegistarNo, new { @class = "form-control", style = "width:100%", maxlength = "30%", type = "text", placeholder = "Source" })
+                    </td>
+
+                    <td>
+                        @Html.TextBoxFor(model => model[i].PassportNo, new { @class = "form-control", style = "width:100%", maxlength = "30%", type = "text", placeholder = "Source" })
+                    </td>*@
+
+                    <td>
+                        @Html.TextBoxFor(model => model[i].Hotel, new { @class = "form-control", style = "width:100%", maxlength = "30%", type = "text", placeholder = "Source" })
+                    </td>
+
+                    <td>
+                        @Html.TextBoxFor(model => model[i].FullName, new { @class = "form-control", style = "width:100%", maxlength = "30%", type = "text", placeholder = "Source" })
+                    </td>
+
+                    @*<td>                        
+                        @Html.TextBoxFor(model => model[i].ContactNo, new { @class = "form-control ContactNo", style = "width:100%", maxlength = "30%", type = "text", placeholder = "Source" })
+                    </td>
+
+                    <td>
+                        @Html.TextBoxFor(model => model[i].Email, new { @class = "form-control", style = "width:100%", maxlength = "30%", type = "text", placeholder = "Source" })
+                    </td>*@
+
+                    <td class="center wrapper_td" style="text-align: center;">
+                        @Html.HiddenFor(model => model[i].ResType, new { @class = "wrapper_restype" })
+                        @Html.HiddenFor(model => model[i].ResId, new { @class = "wrapper_resid" })
+                        <button class="p-0 mr-3 btn btn-link wrapper_button" style="display:@((Model[i].ResType == "Tentative") ? "none" : "inline")" data-toggle="tooltip" id="btnSave" type="button" data-placement="top" title="Add" onclick='SaveBookingHI($(this))'>
+                            <i class="icon text-primary ion-android-add-circle" style="display:@((Model[i].ResType == "Tentative") ? "none" : "inline")"></i>
+                        </button>
+
+                        @*<button class="p-0 mr-3 btn btn-link" data-toggle="modal" type="button" data-target="#myModal" data-placement="top" title="Delete" onclick="DeleteRow(@Model.AllotmentDtl[i].AllotmentDtlId,@Model.AllotmentId)">
+                            <i class="icon text-primary ion-android-delete"></i>
+                        </button>*@
+
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+<script>
+
+    @*function DeleteRow(codeval, id) {
+            $.ajax({
+                url: '@Url.Action("DeleteHotelAllotmentDtl", "HotelAllotmentMst")', //+ codeval ,
+                type: 'Post',
+                data: { code: codeval, id: id },
+            success: function (data) {
+                alert(data.response);
+                //console.log('yes');
+                var url = '@Url.Action("HotelAllotmentMst", "HotelAllotmentMst", new { q = Request.QueryString["q"].ToString() })&Code=' + id;
+                location.href = url;
+                //location.href = '/SMSA/HotelAllotmentMst/HotelAllotmentMst?Code=' + id;
+            },
+            error: function (data) {
+                console.log(data);
+            }
+        });
+    }*@
+
+    @*$('#tbhotelAllotment tr td').each(function (index, td) {
+        $(td).find('.wrapper_restype, .wrapper_button').each(function (index, input) {
+            //console.log(input);
+            var conval = $(input).val();
+            //console.log(conval);
+            if (conval == 'Tentative') {
+                $('.wrapper_button').hide();
+                //console.log('Y');
+            }
+            else {
+                $('.wrapper_button').show();
+                //console.log('N');
+            }
+        });
+    });*@
+
+    function IsActiveChkbox(name, i) {
+        if ($('#' + name + i).prop('checked')) {
+            $('#hnd_Active' + i).val('true');
+            //alert('Yes');
+        }
+        else {
+            $('#hnd_Active' + i).val('false');
+            //alert('No');
+        }
+    }
+
+    function SaveBookingHI(value) {
+        var currentEle = value;
+        var rowindex = currentEle.closest('tr').index(); //alert('Your Index is' + " " + currentEle.closest('tr').index());
+        var _resType = currentEle.closest('tr').find('.wrapper_restype').val(); //alert(_resType);
+        var _resid = currentEle.closest('tr').find('.wrapper_resid').val(); //alert(_resid);
+
+        var bookingDetails = [];
+
+        var databooking = {
+            BookingId: 0,
+            ResId: _resid
+        }
+
+        var datareservation = {            
+            ResId: _resid,
+            ResType: 'T'
+        }
+
+        $.ajax({
+                url: "@Url.Action("Booking", "Booking")",
+                type: 'Post',
+                data: { 'Booking': databooking, 'Reservation': datareservation },
+                dataType: 'Json',
+                success: function (response) {
+                    if (response.success === true) {
+                        goBack(response.response);
+                    }
+                    else {
+                        $('#lblMessage').text(response.response);
+                        $('#divMessage').show();
+                    }
+                },
+
+                error: function (responce) {
+                        $('#lblMessage').text("error", responce.Message);  
+                        $('#divMessage').show();
+                }
+        })
+    }
+
+    function goBack(message) {
+        var url = '@Url.Action("BookingHIList", "Booking", new { q = Request.QueryString["q"].ToString() })&message=' + message;
+        window.location = url;
+    }
+
+</script>
+
